@@ -1,3 +1,5 @@
+import { CommandArgument, CommandContext } from "@devcord/discord-types/common/messages/Commands";
+
 import {
     ApplicationCommandHandlerType,
     ApplicationCommandInputType,
@@ -10,7 +12,6 @@ import {
     InteractionContextType
 } from "../../enums";
 import { Application, Channel, FluxStore } from "..";
-import { CommandArgument, CommandContext } from "../common/messages/Commands";
 
 /** Score method for ranking command results. */
 export type ApplicationCommandScoreMethod =

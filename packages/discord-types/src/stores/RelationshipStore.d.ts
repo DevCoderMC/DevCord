@@ -1,6 +1,7 @@
+import { Message, MessageJSON } from "@devcord/discord-types/common/messages";
+
 import { RelationshipType } from "../../enums";
 import { FluxStore } from "..";
-import { Message, MessageJSON } from "../common/messages";
 
 export class RelationshipStore extends FluxStore {
     getBlockedIDs(): string[];

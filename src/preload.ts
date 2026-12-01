@@ -1,5 +1,5 @@
 /*
- * Vencord, a modification for Discord's desktop app
+ * DevCord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,18 +20,18 @@ import { debounce } from "@shared/debounce";
 import { IpcEvents } from "@shared/IpcEvents";
 import { contextBridge, webFrame } from "electron/renderer";
 
-import VencordNative, { invoke, sendSync } from "./VencordNative";
+import DevCordNative, { invoke, sendSync } from "./DevCordNative";
 
 
 // Monaco popout
 if (location.href === DESKTOP_MONACO_EDITOR_URL) {
-    contextBridge.exposeInMainWorld("setCss", debounce(VencordNative.quickCss.set));
-    contextBridge.exposeInMainWorld("getCurrentCss", VencordNative.quickCss.get);
-    contextBridge.exposeInMainWorld("getTheme", VencordNative.quickCss.getEditorTheme);
+    contextBridge.exposeInMainWorld("setCss", debounce(DevCordNative.quickCss.set));
+    contextBridge.exposeInMainWorld("getCurrentCss", DevCordNative.quickCss.get);
+    contextBridge.exposeInMainWorld("getTheme", DevCordNative.quickCss.getEditorTheme);
 }
 // Discord
 else {
-    contextBridge.exposeInMainWorld("VencordNative", VencordNative);
+    contextBridge.exposeInMainWorld("DevCordNative", DevCordNative);
     invoke(IpcEvents.INIT_FILE_WATCHERS);
 
     if (IS_DISCORD_DESKTOP) {

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
     npm:
-        if: github.repository == 'Vendicated/Vencord'
+        if: github.repository == 'DevCord/DevCord'
         runs-on: ubuntu-latest
 
         steps:
@@ -31,8 +31,8 @@ jobs:
             - name: Run Tests
               run: pnpm test
 
-            - name: Build Vencord Types
+            - name: Build DevCord Types
               run: pnpm generateTypes
 
             - name: Publish NPM Packages
-              run: pnpm stage publish --provenance --filter "./packages/{discord,vencord}-types"
+              run: pnpm stage publish --provenance --filter "./packages/{discord,devcord}-types"

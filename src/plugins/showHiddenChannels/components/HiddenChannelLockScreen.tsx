@@ -1,5 +1,5 @@
 /*
- * Vencord, a modification for Discord's desktop app
+ * DevCord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,11 +19,11 @@
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
+import type { Channel } from "@devcord/discord-types";
+import { ChannelType } from "@devcord/discord-types/enums";
 import { cl } from "@plugins/showHiddenChannels";
 import { classes } from "@utils/misc";
 import { formatDurationVerbose } from "@utils/text";
-import type { Channel } from "@vencord/discord-types";
-import { ChannelType } from "@vencord/discord-types/enums";
 import { findCssClassesLazy } from "@webpack";
 import { PermissionsBits, PermissionStore } from "@webpack/common";
 

@@ -1,6 +1,7 @@
+import { DiscordRecord } from "@devcord/discord-types/common/Record";
+import { User, UserJSON } from "@devcord/discord-types/common/User";
+
 import { ApplicationCommandOptionType, ApplicationCommandType, ApplicationIntegrationType, ButtonStyle, ComponentType, InteractionType, MessageActivityType, MessageFlags, MessageReferenceType, MessageType, PollLayoutType, StickerFormatType } from "../../../enums";
-import { DiscordRecord } from "../Record";
-import { User, UserJSON } from "../User";
 import { CommandOption } from "./Commands";
 import { Embed, EmbedJSON } from "./Embed";
 import { StickerItem } from "./Sticker";
@@ -237,7 +238,7 @@ export class Message extends BasicMessage {
     userHasReactedWithEmoji(emoji: ReactionEmoji, burst?: boolean): boolean;
     addReactionBatch(reactions: { emoji: ReactionEmoji; users: string[]; }[], burstReactions: { emoji: ReactionEmoji; users: string[]; }[]): Message;
 
-    /** Vencord added */
+    /** DevCord added */
     deleted?: boolean;
 }
 

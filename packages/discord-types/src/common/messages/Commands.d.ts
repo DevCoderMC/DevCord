@@ -1,8 +1,8 @@
+import { Channel } from "@devcord/discord-types/common/Channel";
+import { Guild } from "@devcord/discord-types/common/Guild";
 import { Promisable } from "type-fest";
 
 import { ApplicationCommandInputType, ApplicationCommandOptionType, ApplicationCommandType } from "../../../enums";
-import { Channel } from "../Channel";
-import { Guild } from "../Guild";
 
 export interface CommandContext {
     channel: Channel;

@@ -1,5 +1,5 @@
 /*
- * Vencord, a modification for Discord's desktop app
+ * DevCord, a modification for Discord's desktop app
  * Copyright (c) 2023 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,6 +18,7 @@
 
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { Channel, User } from "@devcord/discord-types";
 import { getNameColor } from "@plugins/editUsers/data";
 import { useUserAvatarURL } from "@plugins/editUsers/images";
 import { Devs } from "@utils/constants";
@@ -26,7 +27,6 @@ import { openUserProfile } from "@utils/discord";
 import { isNonNullish } from "@utils/guards";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
-import { Channel, User } from "@vencord/discord-types";
 import { AuthenticationStore, Avatar, GuildMemberStore, React, RelationshipStore, TypingStore, UsernameUtils, UserStore, useStateFromStores } from "@webpack/common";
 import { PropsWithChildren } from "react";
 

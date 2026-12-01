@@ -2,7 +2,7 @@ dist
 node_modules
 
 *.exe
-vencord_installer
+devcord_installer
 
 .idea
 .DS_Store

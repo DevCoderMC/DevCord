@@ -1,5 +1,5 @@
 /*
- * Vencord, a modification for Discord's desktop app
+ * DevCord, a modification for Discord's desktop app
  * Copyright (c) 2023 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,42 +17,42 @@
 */
 
 export const enum IpcEvents {
-    INIT_FILE_WATCHERS = "VencordInitFileWatchers",
+    INIT_FILE_WATCHERS = "DevCordInitFileWatchers",
 
-    OPEN_QUICKCSS = "VencordOpenQuickCss",
-    GET_QUICK_CSS = "VencordGetQuickCss",
-    SET_QUICK_CSS = "VencordSetQuickCss",
-    QUICK_CSS_UPDATE = "VencordQuickCssUpdate",
+    OPEN_QUICKCSS = "DevCordOpenQuickCss",
+    GET_QUICK_CSS = "DevCordGetQuickCss",
+    SET_QUICK_CSS = "DevCordSetQuickCss",
+    QUICK_CSS_UPDATE = "DevCordQuickCssUpdate",
 
-    GET_SETTINGS = "VencordGetSettings",
-    SET_SETTINGS = "VencordSetSettings",
+    GET_SETTINGS = "DevCordGetSettings",
+    SET_SETTINGS = "DevCordSetSettings",
 
-    GET_THEMES_LIST = "VencordGetThemesList",
-    GET_THEME_DATA = "VencordGetThemeData",
-    GET_THEME_SYSTEM_VALUES = "VencordGetThemeSystemValues",
-    THEME_UPDATE = "VencordThemeUpdate",
+    GET_THEMES_LIST = "DevCordGetThemesList",
+    GET_THEME_DATA = "DevCordGetThemeData",
+    GET_THEME_SYSTEM_VALUES = "DevCordGetThemeSystemValues",
+    THEME_UPDATE = "DevCordThemeUpdate",
 
-    OPEN_EXTERNAL = "VencordOpenExternal",
-    OPEN_THEMES_FOLDER = "VencordOpenThemesFolder",
-    OPEN_SETTINGS_FOLDER = "VencordOpenSettingsFolder",
+    OPEN_EXTERNAL = "DevCordOpenExternal",
+    OPEN_THEMES_FOLDER = "DevCordOpenThemesFolder",
+    OPEN_SETTINGS_FOLDER = "DevCordOpenSettingsFolder",
 
-    UPDATER_LIST_UPDATES = "VencordGetUpdates",
-    UPDATER_GET_REPO = "VencordGetRepo",
-    UPDATER_FETCH_UPDATE = "VencordUpdate",
-    UPDATER_APPLY_UPDATE = "VencordBuild",
+    UPDATER_LIST_UPDATES = "DevCordGetUpdates",
+    UPDATER_GET_REPO = "DevCordGetRepo",
+    UPDATER_FETCH_UPDATE = "DevCordUpdate",
+    UPDATER_APPLY_UPDATE = "DevCordBuild",
 
-    OPEN_MONACO_EDITOR = "VencordOpenMonacoEditor",
-    GET_MONACO_THEME = "VencordGetMonacoTheme",
+    OPEN_MONACO_EDITOR = "DevCordOpenMonacoEditor",
+    GET_MONACO_THEME = "DevCordGetMonacoTheme",
 
-    GET_PLUGIN_IPC_METHOD_MAP = "VencordGetPluginIpcMethodMap",
+    GET_PLUGIN_IPC_METHOD_MAP = "DevCordGetPluginIpcMethodMap",
 
-    CSP_IS_DOMAIN_ALLOWED = "VencordCspIsDomainAllowed",
-    CSP_REMOVE_OVERRIDE = "VencordCspRemoveOverride",
-    CSP_REQUEST_ADD_OVERRIDE = "VencordCspRequestAddOverride",
+    CSP_IS_DOMAIN_ALLOWED = "DevCordCspIsDomainAllowed",
+    CSP_REMOVE_OVERRIDE = "DevCordCspRemoveOverride",
+    CSP_REQUEST_ADD_OVERRIDE = "DevCordCspRequestAddOverride",
 
-    GET_RENDERER_CSS = "VencordGetRendererCss",
-    RENDERER_CSS_UPDATE = "VencordRendererCssUpdate",
-    PRELOAD_GET_RENDERER_JS = "VencordPreloadGetRendererJs",
+    GET_RENDERER_CSS = "DevCordGetRendererCss",
+    RENDERER_CSS_UPDATE = "DevCordRendererCssUpdate",
+    PRELOAD_GET_RENDERER_JS = "DevCordPreloadGetRendererJs",
 
-    SUPPORTS_WINDOWS_MATERIAL = "VencordSupportsWindowsMaterial",
+    SUPPORTS_WINDOWS_MATERIAL = "DevCordSupportsWindowsMaterial",
 }

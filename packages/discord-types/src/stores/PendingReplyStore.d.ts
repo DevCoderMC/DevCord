@@ -1,4 +1,5 @@
-import { Channel, Message } from "../common";
+import { Channel, Message } from "@devcord/discord-types/common";
+
 import { FluxStore } from "./FluxStore";
 
 export interface PendingReply {

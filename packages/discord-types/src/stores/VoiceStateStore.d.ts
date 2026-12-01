@@ -1,4 +1,5 @@
-import { DiscordRecord } from "../common";
+import { DiscordRecord } from "@devcord/discord-types/common";
+
 import { FluxStore } from "./FluxStore";
 
 export type UserVoiceStateRecords = Record<string, VoiceState>;

@@ -1,4 +1,5 @@
-import { Activity, OnlineStatus } from "../common";
+import { Activity, OnlineStatus } from "@devcord/discord-types/common";
+
 import { FluxStore } from "./FluxStore";
 
 export interface UserAndActivity {

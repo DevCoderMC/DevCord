@@ -1,4 +1,4 @@
-baue mir das offizielle vencord so um, dass es DevCord heißt, man einfacher userplugins adden kann und ein Modernes Dashboard, Favoriten: Häufig verwendete Einstellungen und Funktionen anheften., Profile: Verschiedene Konfigurationen speichern und wechseln., Import/Export: Vencord-Konfigurationen und DevCord-Profile importieren bzw. exportieren., , One-Click Install	Plugins mit einem Klick installieren, Auto Updates	Automatische Updates mit Versionskontrolle, Plugin Dependencies	Abhängigkeiten automatisch erkennen, Permissions	Sichtbare Berechtigungen pro Plugin, Conflict Detection	Konflikte zwischen Plugins erkennen, Plugin API	Eigene Erweiterungen einfach entwickeln, Hot Reload	Plugins ohne Neustart neu laden (auch eigene), Rollback	Auf vorherige Plugin-Versionen zurückgehen, Ein Plugin sollte beispielsweise angeben können:
+baue mir das offizielle devcord so um, dass es DevCord heißt, man einfacher userplugins adden kann und ein Modernes Dashboard, Favoriten: Häufig verwendete Einstellungen und Funktionen anheften., Profile: Verschiedene Konfigurationen speichern und wechseln., Import/Export: DevCord-Konfigurationen und DevCord-Profile importieren bzw. exportieren., , One-Click Install	Plugins mit einem Klick installieren, Auto Updates	Automatische Updates mit Versionskontrolle, Plugin Dependencies	Abhängigkeiten automatisch erkennen, Permissions	Sichtbare Berechtigungen pro Plugin, Conflict Detection	Konflikte zwischen Plugins erkennen, Plugin API	Eigene Erweiterungen einfach entwickeln, Hot Reload	Plugins ohne Neustart neu laden (auch eigene), Rollback	Auf vorherige Plugin-Versionen zurückgehen, Ein Plugin sollte beispielsweise angeben können:
 - Welche Discord-Bereiche es verwendet.
 - Welche Daten es lesen darf.
 - Ob es Netzwerkzugriff benötigt.
@@ -163,8 +163,8 @@ Beispiele:
 Dazu ein visueller Editor:
 
 Nutzer könnten Regeln per Drag-and-drop zusammenstellen, ohne programmieren zu müssen. , Technische Dinge, die du beachten solltest
-Vencord hat bereits über 170 integrierte Plugins, Themes, Browser-Unterstützung und optionale Synchronisierung. DevCord muss also tatsächlich mehr bieten als eine größere Plugin-Anzahl. 
-VencordDev/Vencord · GitHub+1
+DevCord hat bereits über 170 integrierte Plugins, Themes, Browser-Unterstützung und optionale Synchronisierung. DevCord muss also tatsächlich mehr bieten als eine größere Plugin-Anzahl. 
+DevCordDev/DevCord · GitHub+1
 
 
 Ich würde deshalb besonders auf folgende Dinge achten:
@@ -174,4 +174,4 @@ Ich würde deshalb besonders auf folgende Dinge achten:
 - Performance: Keine unnötigen React-Rerenders, Memory Leaks oder dauerhaft laufenden Hintergrundprozesse.
 - Cross-Platform: Linux, Windows und macOS von Anfang an berücksichtigen.
 - Open Source: Transparenter Code und nachvollziehbare Builds.
-Außerdem: Discord-Client-Modifikationen sind laut Vencords eigener Dokumentation nicht mit den Discord-Nutzungsbedingungen vereinbar. Das solltest du bei Architektur und Veröffentlichung berücksichtigen. . es soll keine website geben sondern alles über die github documentations beim projekt und im client (discord mit DevCord integrierte docs, die gleich zu githubs sind), multilanguage mit verschiedenen sprachen für DevCord und es soll sich an die discord sprache anpassen. 
+Außerdem: Discord-Client-Modifikationen sind laut DevCords eigener Dokumentation nicht mit den Discord-Nutzungsbedingungen vereinbar. Das solltest du bei Architektur und Veröffentlichung berücksichtigen. . es soll keine website geben sondern alles über die github documentations beim projekt und im client (discord mit DevCord integrierte docs, die gleich zu githubs sind), multilanguage mit verschiedenen sprachen für DevCord und es soll sich an die discord sprache anpassen. 

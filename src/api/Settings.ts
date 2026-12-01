@@ -1,5 +1,5 @@
 /*
- * Vencord, a modification for Discord's desktop app
+ * DevCord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+import type { DevCordSettings } from "@devcord/types";
 import { SettingsStore as SettingsStoreClass } from "@shared/SettingsStore";
 import { Logger } from "@utils/Logger";
 import { mergeDefaults } from "@utils/mergeDefaults";
@@ -92,6 +93,8 @@ export interface Settings {
         settingsSync: boolean;
         settingsSyncVersion: number;
     };
+
+    devcord: DevCordSettings;
 }
 
 const DefaultSettings: Settings = {
@@ -126,13 +129,58 @@ const DefaultSettings: Settings = {
 
     cloud: {
         authenticated: false,
-        url: "https://api.vencord.dev/",
+        url: "",
         settingsSync: false,
         settingsSyncVersion: 0
+    },
+
+    devcord: {
+        language: "auto",
+        favorites: [],
+        activeProfileId: null,
+        autoUpdatePlugins: false,
+        privacy: {
+            auditLog: true,
+            auditLimit: 200,
+            blockTrackers: true,
+            clearPluginDataOnUninstall: true
+        },
+        store: {
+            catalogUrl: "",
+            allowUnsigned: false,
+            allowPrerelease: false
+        },
+        automation: {
+            enabled: true
+        },
+        ai: {
+            enabled: false,
+            provider: "openai",
+            baseUrl: "https://api.openai.com/v1",
+            apiKey: "",
+            model: "gpt-4o-mini",
+            temperature: 0.3,
+            maxTokens: 800,
+            askBeforeSending: true,
+            disabledGuilds: [],
+            disabledChannels: []
+        },
+        developer: {
+            enabled: false,
+            devServerUrl: "http://127.0.0.1:8790",
+            verboseLogs: false
+        },
+        runtime: {
+            enabled: true
+        },
+        repair: {
+            attempts: 3,
+            installerCommand: ""
+        }
     }
 };
 
-const settings = !IS_REPORTER ? VencordNative.settings.get() : {} as Settings;
+const settings = !IS_REPORTER ? DevCordNative.settings.get() : {} as Settings;
 mergeDefaults(settings, DefaultSettings);
 
 export const SettingsStore = new SettingsStoreClass(settings, {
@@ -177,7 +225,7 @@ export const SettingsStore = new SettingsStoreClass(settings, {
 if (!IS_REPORTER) {
     SettingsStore.addGlobalChangeListener((_, path) => {
         SettingsStore.plain.cloud.settingsSyncVersion = Date.now();
-        VencordNative.settings.set(SettingsStore.plain, path);
+        DevCordNative.settings.set(SettingsStore.plain, path);
     });
 }
 

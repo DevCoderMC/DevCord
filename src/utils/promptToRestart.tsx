@@ -1,10 +1,10 @@
 /*
- * Vencord, a Discord client mod
+ * DevCord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ConfirmModalProps } from "@vencord/discord-types";
+import { ConfirmModalProps } from "@devcord/discord-types";
 import { ConfirmModal, openModal } from "@webpack/common";
 
 import { relaunch } from "./native";

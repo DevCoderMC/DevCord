@@ -25,6 +25,7 @@
             "@api/*": ["./src/api/*"],
             "@components/*": ["./src/components/*"],
             "@debug/*": ["./src/debug/*"],
+            "@devcord/*": ["./src/devcord/*"],
             "@utils/*": ["./src/utils/*"],
             "@plugins/*": ["./src/plugins/*"],
             "@shared/*": ["./src/shared/*"],
@@ -33,7 +34,10 @@
             "@webpack": ["./src/webpack/webpack"],
             "@webpack/patcher": ["./src/webpack/patchWebpack"],
             "@webpack/wreq.d": ["./src/webpack/wreq.d"],
-            "@webpack/types": ["./src/webpack/types"]
+            "@webpack/types": ["./src/webpack/types"],
+
+            "@devcord/discord-types": ["./packages/discord-types/src/index.d.ts"],
+            "@devcord/discord-types/*": ["./packages/discord-types/src/*"]
         },
 
         "plugins": [
