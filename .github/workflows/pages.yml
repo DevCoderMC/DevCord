@@ -5,6 +5,7 @@ on:
         branches: [master]
         paths:
             - "share-site/**"
+            - "scripts/check-share-catalog.mjs"
             - ".github/workflows/pages.yml"
     workflow_dispatch:
 
@@ -25,6 +26,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
+            - run: node scripts/check-share-catalog.mjs
             - uses: actions/configure-pages@v5
             - uses: actions/upload-pages-artifact@v3
               with:

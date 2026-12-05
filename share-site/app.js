@@ -160,9 +160,11 @@ async function loadCatalog() {
         const response = await fetch(CATALOG_URL);
         if (!response.ok) throw new Error("HTTP " + response.status);
         const catalog = await response.json();
-        const plugins = Array.isArray(catalog.plugins) ? catalog.plugins : [];
+        const plugins = (Array.isArray(catalog.plugins) ? catalog.plugins : []).filter(plugin => plugin.visibility !== "private");
 
-        status.textContent = plugins.length + " Plugins im Katalog.";
+        status.textContent = plugins.length
+            ? plugins.length + (plugins.length === 1 ? " Plugin im Katalog." : " Plugins im Katalog.")
+            : "Noch keine öffentlichen Plugins. Private Plugins teilst du direkt per Link.";
         grid.replaceChildren(...plugins.map(pluginCard));
     } catch (error) {
         status.textContent = "Katalog konnte nicht geladen werden: " + error.message;

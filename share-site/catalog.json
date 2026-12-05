@@ -2,56 +2,5 @@
     "schema": "devcord.store",
     "version": 1,
     "generatedAt": "2026-12-05T00:00:00.000Z",
-    "plugins": [
-        {
-            "manifest": {
-                "id": "greeting-text",
-                "name": "GreetingText",
-                "version": "1.0.0",
-                "apiVersion": 1,
-                "description": "Fügt per Rechtsklick eine zweisprachige Begrüßung (EN/DE) in die Textzeile ein.",
-                "authors": ["DevCoderMC"],
-                "license": "GPL-3.0-or-later",
-                "permissions": {
-                    "discord": [],
-                    "data": [],
-                    "network": [],
-                    "settings": "none",
-                    "storage": false,
-                    "ui": true
-                },
-                "dependencies": {},
-                "conflicts": [],
-                "categories": ["chat"]
-            },
-            "verified": true,
-            "bundleUrl": "https://devcodermc.github.io/DevCord/plugins/greeting-text.js",
-            "bundleSha256": "af9d40d0870d674cbd669d5b800ca4f626753ea4c812668b0a250cd61d3db839"
-        },
-        {
-            "manifest": {
-                "id": "clashhost-sig",
-                "name": "ClashHostSig",
-                "version": "1.0.0",
-                "apiVersion": 1,
-                "description": "Fügt per Rechtsklick die ClashHost-Signatur ein. Auf dem ClashHost-Server mit Server-Emoji, sonst mit Laptop-Emoji.",
-                "authors": ["DevCoderMC"],
-                "license": "GPL-3.0-or-later",
-                "permissions": {
-                    "discord": ["guilds"],
-                    "data": [],
-                    "network": [],
-                    "settings": "none",
-                    "storage": false,
-                    "ui": true
-                },
-                "dependencies": {},
-                "conflicts": [],
-                "categories": ["chat"]
-            },
-            "verified": true,
-            "bundleUrl": "https://devcodermc.github.io/DevCord/plugins/clashhost-sig.js",
-            "bundleSha256": "01a2377fa1f32f7ba316f822bd242a0a1326cf7dfe89ffc4a5dd43fdfd13caeb"
-        }
-    ]
+    "plugins": []
 }

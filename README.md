@@ -28,10 +28,14 @@ Visit https://github.com/DevCoderMC/DevCord/blob/master/docs/INSTALL.md
 
 Core plugins live in `src/plugins`. Personal compiled plugins can stay in
 `src/userplugins`, which git ignores. For plugins you want to share, build a
-runtime bundle, add it to `share-site/plugins` and use the share page
-`https://devcodermc.github.io/DevCord` to create an install link. The link contains
-the bundle and its hash, and DevCord installs it via **Store > Install from link**.
-See [share-site/README.md](share-site/README.md) for the workflow and
+runtime bundle and use the share page `https://devcodermc.github.io/DevCord` to
+create an install link. The link contains the bundle and its hash, and DevCord
+installs it via **Store > Install from link**.
+
+Only plugins with `"visibility": "public"` belong in `share-site/catalog.json`
+and appear on the share page. Private plugins stay out of the catalog, live in
+the ignored `private` folder and are shared as a direct link. See
+[share-site/README.md](share-site/README.md) for the workflow and
 [docs/plugin-store.md](docs/plugin-store.md) for the catalog format.
 
 ## Join our Support/Community Server

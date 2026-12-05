@@ -104,6 +104,7 @@ export const de: Translations = {
     "store.external": "Extern",
     "store.verified": "Geprüft",
     "store.unsigned": "Nicht signiert",
+    "store.private": "Privat",
     "store.compatible": "Kompatibel",
     "store.incompatible": "Inkompatibel",
     "store.installOneClick": "Installation mit einem Klick",

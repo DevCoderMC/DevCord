@@ -22,6 +22,23 @@ or safety of the code. It only means the catalog owner published a fixed bundle.
 Unsigned plugins can change at any time and are disabled by default. Enable them
 on the **General** page only if you trust the source.
 
+## Public and private plugins
+
+A catalog entry can set `visibility` to `public` or `private`. The default is
+`public`.
+
+- Public plugins are listed in `share-site/catalog.json`. They appear on the share
+  page and in the store for everyone who uses the default catalog.
+- Private plugins stay out of the public catalog. They are shared as a direct
+  link that carries the bundle, or installed from the local user plugin folder.
+  The share page filters private entries, and `scripts/check-share-catalog.mjs`
+  fails the Pages deploy if `share-site/catalog.json` contains one.
+
+Private bundles do not belong in `share-site`, because Pages publishes that whole
+folder. Keep them in the git ignored `private` folder or on your own host. The
+store shows a **Private** badge for entries marked private, for example when you
+load a private catalog.
+
 ## One-click install
 
 1. DevCord validates the manifest.
@@ -53,15 +70,17 @@ links in the browser.
 
 ## Community catalog
 
-`share-site/catalog.json` is a ready-to-use catalog. Either deploy the folder and
-set `https://devcodermc.github.io/DevCord/catalog.json` as the catalog URL, or host it
-somewhere else. After changing a bundle, update its hash in the catalog or the
-store will refuse the installation.
+`share-site/catalog.json` is the public catalog. It ships empty, so no external
+plugin is advertised by default. Either use the deployed file at
+`https://devcodermc.github.io/DevCord/catalog.json` or host your own. After
+changing a bundle, update its hash in the catalog or the store will refuse the
+installation.
 
 Community plugins are runtime plugins. Compiled plugins still live in
 `src/plugins` for core plugins and in `src/userplugins` for personal builds. The
 user plugin folder is ignored by git, so nothing personal ends up in the
-repository.
+repository. Personal plugins that should not be listed stay in `private`, which
+is ignored as well.
 
 To submit a plugin, open an issue with the **Plugin submission** form or send a
 pull request with the bundle and the catalog entry. Details are in

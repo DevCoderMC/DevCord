@@ -301,6 +301,7 @@ export function StorePage() {
                     </div>
                     <div className="dc-inline">
                         {entry.builtin ? <Badge>{t("store.builtin")}</Badge> : <Badge tone={entry.verified ? "success" : "warning"}>{entry.verified ? t("store.verified") : t("store.unsigned")}</Badge>}
+                        {entry.visibility === "private" && <Badge tone="warning">{t("store.private")}</Badge>}
                         {enabled && <Badge tone="brand">{t("common.enabled")}</Badge>}
                         {needsGrant && <Badge tone="warning">{t("permissions.notGranted")}</Badge>}
                     </div>

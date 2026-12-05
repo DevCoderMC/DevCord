@@ -8,6 +8,20 @@ https://devcodermc.github.io/DevCord/#p=<base64url>
 
 Im Fragment liegen Manifest, Bündel und SHA-256-Hash. DevCord liest den Link direkt ein, ein Server ist nicht nötig.
 
+## Öffentlich und privat
+
+- **Öffentlich**: Der Eintrag steht in `catalog.json`. Das Plugin erscheint auf dieser Seite und im Store.
+- **Privat**: Der Eintrag steht nicht im öffentlichen Katalog. Das Plugin wird nur als direkter Link oder über den lokalen Userplugin-Ordner verteilt.
+
+Markiert wird das im Katalogeintrag mit `"visibility": "public"` oder `"visibility": "private"`.
+Der Standard ist `public`. Die Seite blendet private Einträge aus, und
+`scripts/check-share-catalog.mjs` bricht den Deploy ab, wenn ein privater Eintrag in
+`catalog.json` landet.
+
+Bündel privater Plugins gehören nicht nach `share-site`, weil Pages den ganzen Ordner
+veröffentlicht. Lege sie in `private/plugins` ab. Der Ordner ist per `.gitignore`
+ausgeschlossen und wird nie hochgeladen.
+
 ## Lokal starten
 
 ```sh
@@ -42,14 +56,22 @@ sonst findet der Store die Dateien nicht.
 
 ## Katalog
 
-`catalog.json` listet die Community-Plugins mit `bundleUrl` und `bundleSha256`. Diese URL kann
-direkt als Katalog-URL im DevCord-Store eingetragen werden:
+`catalog.json` listet die öffentlichen Plugins mit `bundleUrl` und `bundleSha256`. Diese URL
+kann direkt als Katalog-URL im DevCord-Store eingetragen werden:
 
 ```
 https://devcodermc.github.io/DevCord/catalog.json
 ```
 
-Nach jeder Änderung an einem Bündel den Hash neu berechnen:
+Vor dem Push prüfen:
+
+```sh
+pnpm checkShare
+```
+
+Der Check lehnt private Einträge, doppelte IDs und fehlende Hashes ab.
+
+Nach jeder Änderung an einem öffentlichen Bündel den Hash neu berechnen:
 
 ```sh
 sha256sum plugins/*.js
@@ -60,6 +82,7 @@ Beim Wechsel des Hosts auch alle `bundleUrl`-Einträge anpassen.
 
 ## Neues Plugin einreichen
 
-1. Bündel unter `plugins/<id>.js` ablegen. Es muss `window.devcord.register({ start(api) { ... } })` aufrufen.
-2. Eintrag in `catalog.json` ergänzen.
+1. Öffentliches Bündel unter `share-site/plugins/<id>.js` ablegen. Es muss `window.devcord.register({ start(api) { ... } })` aufrufen.
+   Private Bündel bleiben in `private/plugins` und werden nicht eingereicht.
+2. Eintrag in `catalog.json` ergänzen, mit `visibility` und Hash.
 3. Pull Request öffnen oder das Issue-Formular "Plugin submission" nutzen.

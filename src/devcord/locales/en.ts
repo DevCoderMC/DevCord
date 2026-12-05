@@ -102,6 +102,7 @@ export const en = {
     "store.external": "External",
     "store.verified": "Verified",
     "store.unsigned": "Unsigned",
+    "store.private": "Private",
     "store.compatible": "Compatible",
     "store.incompatible": "Incompatible",
     "store.installOneClick": "One-click install",

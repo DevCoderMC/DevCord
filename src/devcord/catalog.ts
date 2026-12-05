@@ -258,6 +258,7 @@ export function parseCatalog(input: unknown): Catalog | null {
             manifest: manifest.manifest,
             builtin: Boolean(entry.builtin),
             verified: Boolean(entry.verified),
+            visibility: entry.visibility === "private" ? "private" : "public",
             downloads: typeof entry.downloads === "number" ? entry.downloads : undefined,
             rating: typeof entry.rating === "number" ? entry.rating : undefined,
             reviewCount: typeof entry.reviewCount === "number" ? entry.reviewCount : undefined,

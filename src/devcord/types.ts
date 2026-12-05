@@ -64,6 +64,8 @@ export interface CatalogPlugin {
     manifest: DevCordPluginManifest;
     builtin?: boolean;
     verified?: boolean;
+    /** Private entries are link-only and must never appear in the public catalog. */
+    visibility?: "public" | "private";
     downloads?: number;
     rating?: number;
     reviewCount?: number;
