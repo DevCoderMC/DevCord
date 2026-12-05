@@ -3,9 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>DevCord Plugin Links</title>
+        <title data-i18n="meta.title">DevCord Plugin Links</title>
         <meta
             name="description"
+            data-i18n-content="meta.description"
             content="Teile DevCord-Plugins per Link. Der Link enthält das Bündel und seinen Hash."
         />
         <link rel="stylesheet" href="style.css" />
@@ -13,78 +14,77 @@
     <body>
         <header class="top">
             <div class="wrap">
-                <div class="brand">DevCord<span>Plugin Links</span></div>
-                <nav>
-                    <a href="#plugins">Plugins</a>
-                    <a href="#create">Link erzeugen</a>
-                    <a id="request-link" href="#" rel="noreferrer">Plugin vorschlagen</a>
+                <a class="brand" href="index.html"
+                    >DevCord<span data-i18n="brand.subtitle">Plugin Links</span></a
+                >
+                <nav class="top-nav">
+                    <a href="#plugins" data-i18n="nav.plugins">Plugins</a>
+                    <a href="#create" data-i18n="nav.create">Link erzeugen</a>
+                    <a href="legal.html" data-i18n="nav.legal">Rechtliches</a>
+                    <a id="request-link" href="#" rel="noreferrer" data-i18n="nav.request"
+                        >Plugin vorschlagen</a
+                    >
+                    <span class="lang-switch" role="group" data-i18n-aria-label="nav.langLabel">
+                        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+                        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+                    </span>
                 </nav>
             </div>
         </header>
 
         <main class="wrap">
             <section class="hero">
-                <h1>Plugins teilen, ohne Store-Zwang</h1>
-                <p>
+                <h1 data-i18n="hero.title">Plugins teilen, ohne Store-Zwang</h1>
+                <p data-i18n="hero.text">
                     Ein Link enthält Manifest, Bündel und SHA-256-Hash. Beim Installieren prüft
                     DevCord den Hash, bevor irgendetwas ausgeführt wird. Du kannst die Daten auch
                     als Katalog hosten.
                 </p>
                 <div class="hero-actions">
-                    <a class="button" href="#plugins">Plugins ansehen</a>
-                    <a class="button ghost" href="#create">Eigenen Link bauen</a>
+                    <a class="button" href="#plugins" data-i18n="hero.viewPlugins"
+                        >Plugins ansehen</a
+                    >
+                    <a class="button ghost" href="#create" data-i18n="hero.buildLink"
+                        >Eigenen Link bauen</a
+                    >
                 </div>
             </section>
 
             <section id="detail" class="panel hidden">
-                <h2>Geteiltes Plugin</h2>
+                <h2 data-i18n="detail.title">Geteiltes Plugin</h2>
                 <div id="detail-body"></div>
             </section>
 
             <section id="plugins">
-                <h2>Community-Plugins</h2>
-                <p class="muted">
+                <h2 data-i18n="plugins.title">Community-Plugins</h2>
+                <p class="muted" data-i18n="plugins.text">
                     Hier stehen nur öffentliche Plugins. Private Plugins erscheinen nicht im Katalog
                     und werden ausschließlich als direkter Link geteilt.
                 </p>
-                <p class="muted" id="catalog-status">Katalog wird geladen...</p>
+                <p class="muted" id="catalog-status" data-i18n="plugins.loading">
+                    Katalog wird geladen...
+                </p>
                 <div id="plugin-grid" class="grid"></div>
             </section>
 
             <section id="create" class="panel">
-                <h2>Link erzeugen</h2>
-                <p class="muted">
+                <h2 data-i18n="create.title">Link erzeugen</h2>
+                <p class="muted" data-i18n="create.text">
                     Manifest einfügen und entweder eine Bündel-URL oder den JavaScript-Code. Alles
                     bleibt im Browser, es gibt keinen Server und keine Speicherung.
                 </p>
 
-                <label for="manifest">Manifest (JSON)</label>
-                <textarea id="manifest" spellcheck="false" rows="14">
-{
-    "id": "my-plugin",
-    "name": "My Plugin",
-    "version": "1.0.0",
-    "apiVersion": 1,
-    "description": "Beschreibe kurz, was das Plugin macht.",
-    "authors": ["Dein Name"],
-    "license": "GPL-3.0-or-later",
-    "permissions": {
-        "discord": [],
-        "data": [],
-        "network": [],
-        "settings": "none",
-        "storage": false,
-        "ui": true
-    },
-    "dependencies": {},
-    "conflicts": [],
-    "categories": ["other"]
-}</textarea>
+                <label for="manifest" data-i18n="create.manifestLabel">Manifest (JSON)</label>
+                <textarea id="manifest" spellcheck="false" rows="14"></textarea>
 
-                <label for="bundle-url">Bündel-URL (optional)</label>
+                <label for="bundle-url" data-i18n="create.bundleUrlLabel"
+                    >Bündel-URL (optional)</label
+                >
                 <input id="bundle-url" type="url" placeholder="https://example.com/plugin.js" />
 
-                <label for="bundle-code">Bündel-Code (optional, hat Vorrang)</label>
+                <label for="bundle-code" data-i18n="create.bundleCodeLabel"
+                    >Bündel-Code (optional, hat Vorrang)</label
+                >
                 <textarea
                     id="bundle-code"
                     spellcheck="false"
@@ -93,38 +93,84 @@
                 ></textarea>
 
                 <div class="row">
-                    <button id="generate" class="button">Link erzeugen</button>
-                    <button id="download" class="button ghost" disabled>JSON herunterladen</button>
+                    <button id="generate" class="button" data-i18n="create.generate">
+                        Link erzeugen
+                    </button>
+                    <button
+                        id="download"
+                        class="button ghost"
+                        disabled
+                        data-i18n="detail.downloadJson"
+                    >
+                        JSON herunterladen
+                    </button>
                 </div>
 
                 <p id="create-status" class="muted"></p>
                 <div id="result" class="hidden">
-                    <label for="share-link">Fertiger Link</label>
+                    <label for="share-link" data-i18n="create.resultLabel">Fertiger Link</label>
                     <div class="row">
                         <input id="share-link" readonly />
-                        <button id="copy-link" class="button">Kopieren</button>
+                        <button id="copy-link" class="button" data-i18n="catalog.copy">
+                            Kopieren
+                        </button>
                     </div>
                 </div>
             </section>
 
             <section class="panel">
-                <h2>Katalog für den Store</h2>
-                <p class="muted">
+                <h2 data-i18n="catalog.title">Katalog für den Store</h2>
+                <p class="muted" data-i18n="catalog.text">
                     Trage diese URL in den Einstellungen unter "Katalog-URL" ein, dann erscheinen
-                    die Plugins im Store:
+                    die öffentlichen Plugins im Store:
                 </p>
                 <div class="row">
                     <input id="catalog-url" readonly />
-                    <button id="copy-catalog" class="button ghost">Kopieren</button>
+                    <button id="copy-catalog" class="button ghost" data-i18n="catalog.copy">
+                        Kopieren
+                    </button>
                 </div>
+            </section>
+
+            <section class="panel">
+                <h2 data-i18n="submit.title">Plugin einreichen</h2>
+                <p class="muted" data-i18n="submit.text">
+                    Öffentliche Plugins gehören in den Katalog. Reiche dein Bündel mit Manifest und
+                    Berechtigungen über das Formular ein. Eine Aufnahme ist keine
+                    Sicherheitsgarantie.
+                </p>
+                <a
+                    id="submit-link"
+                    class="button"
+                    href="#"
+                    rel="noreferrer"
+                    data-i18n="submit.button"
+                    >Formular öffnen</a
+                >
             </section>
         </main>
 
-        <footer class="wrap muted">
-            <p>DevCord ist ein Discord-Client-Mod. Nutzung auf eigenes Risiko.</p>
+        <footer class="site-footer">
+            <div class="wrap footer-main">
+                <p>
+                    Coded by <a href="https://github.com/DevCoderMC" rel="noreferrer">DevCoder</a>
+                </p>
+                <nav class="footer-links">
+                    <a href="legal.html#imprint" data-i18n="footer.imprint">Impressum</a>
+                    <a href="legal.html#terms" data-i18n="footer.terms">Nutzungsbedingungen</a>
+                    <a href="legal.html#privacy" data-i18n="footer.privacy">Datenschutz</a>
+                    <a href="https://github.com/DevCoderMC/DevCord" rel="noreferrer">GitHub</a>
+                </nav>
+            </div>
+            <div class="wrap">
+                <p class="muted small" data-i18n="footer.disclaimer">
+                    DevCord ist ein Discord-Client-Mod. Nutzung auf eigenes Risiko.
+                </p>
+            </div>
         </footer>
 
         <div id="toast" class="toast hidden" role="status"></div>
+        <script src="i18n.js"></script>
         <script src="app.js"></script>
     </body>
 </html>

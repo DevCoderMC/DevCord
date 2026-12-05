@@ -8,6 +8,17 @@ https://devcodermc.github.io/DevCord/#p=<base64url>
 
 Im Fragment liegen Manifest, Bündel und SHA-256-Hash. DevCord liest den Link direkt ein, ein Server ist nicht nötig.
 
+## Sprache und Rechtliches
+
+Die Seite gibt es auf Deutsch und Englisch. Der Umschalter steht in der Kopfzeile, die Wahl
+landet im localStorage und lässt sich zusätzlich mit `?lang=de` oder `?lang=en` setzen.
+
+`legal.html` enthält Impressum, Nutzungsbedingungen und Datenschutz in beiden Sprachen.
+Die Texte stehen in `i18n.js`. Der Footer verlinkt die drei Abschnitte.
+
+Das Impressum nennt bewusst nur den GitHub-Kontakt. Wer die Seite geschäftsmäßig betreibt,
+muss dort eine ladungsfähige Anschrift ergänzen.
+
 ## Öffentlich und privat
 
 - **Öffentlich**: Der Eintrag steht in `catalog.json`. Das Plugin erscheint auf dieser Seite und im Store.

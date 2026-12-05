@@ -59,9 +59,14 @@ a:hover {
 }
 
 .brand {
+    color: var(--text);
     font-weight: 800;
     font-size: 20px;
     letter-spacing: 0.2px;
+}
+
+.brand:hover {
+    text-decoration: none;
 }
 
 .brand span {
@@ -71,10 +76,43 @@ a:hover {
     font-size: 14px;
 }
 
-nav {
+.top-nav {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 18px;
     font-size: 14px;
+}
+
+.lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lang-switch button {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+.lang-switch button:hover {
+    color: var(--text);
+}
+
+.lang-switch button.active {
+    background: var(--brand);
+    color: white;
+}
+
+.lang-switch button.active:hover {
+    color: white;
 }
 
 .hero {
@@ -276,16 +314,67 @@ textarea:focus {
     z-index: 20;
 }
 
-footer {
+.site-footer {
     border-top: 1px solid var(--line);
+    margin-top: 24px;
     padding: 22px 0 40px;
     font-size: 13px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.small {
+    font-size: 12px;
+}
+
+.legal-hero {
+    padding-bottom: 24px;
+}
+
+.legal-section {
+    margin: 18px 0;
+}
+
+.legal-section p,
+.legal-section li {
+    color: #c7ccd8;
+    font-size: 15px;
+}
+
+.legal-section ul {
+    padding-left: 20px;
+}
+
+.legal-section a {
+    word-break: break-word;
 }
 
 @media (max-width: 640px) {
     .top .wrap {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .top-nav {
+        gap: 12px;
     }
 
     .hero {

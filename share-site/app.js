@@ -4,10 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+const { t } = window.DevCordI18n;
+
 const CATALOG_URL = new URL("catalog.json", location.href).href;
 const REQUEST_URL = "https://github.com/DevCoderMC/DevCord/issues/new?template=plugin-submission.yml";
 
 const $ = id => document.getElementById(id);
+
+let catalogPlugins = [];
+let catalogLoaded = false;
+let catalogError = null;
+let sharedPayload = null;
 
 function toast(message) {
     const node = $("toast");
@@ -52,9 +59,9 @@ function readPayload() {
 async function copy(text, message) {
     try {
         await navigator.clipboard.writeText(text);
-        toast(message || "Kopiert.");
+        toast(message || t("common.copied"));
     } catch {
-        window.prompt("Kopieren:", text);
+        window.prompt(t("common.copyPrompt"), text);
     }
 }
 
@@ -72,20 +79,30 @@ function el(tag, props, children) {
 }
 
 function permissionList(permissions) {
+    const {
+        discord = [],
+        data = [],
+        network = [],
+        settings = "none",
+        storage = false,
+        ui = false
+    } = permissions || {};
     const list = [];
-    for (const area of permissions.discord || []) list.push("Discord: " + area);
-    for (const scope of permissions.data || []) list.push("Daten: " + scope);
-    for (const host of permissions.network || []) list.push("Netzwerk: " + host);
-    if (permissions.settings && permissions.settings !== "none") list.push("Einstellungen: " + permissions.settings);
-    if (permissions.storage) list.push("Speicher");
-    if (permissions.ui) list.push("Oberfläche");
+
+    for (const area of discord) list.push(t("perm.discord", { value: area }));
+    for (const scope of data) list.push(t("perm.data", { value: scope }));
+    for (const host of network) list.push(t("perm.network", { value: host }));
+    if (settings && settings !== "none") list.push(t("perm.settings", { value: settings }));
+    if (storage) list.push(t("perm.storage"));
+    if (ui) list.push(t("perm.ui"));
+
     return list;
 }
 
 async function bundleFor(plugin) {
     if (plugin.bundle) return plugin.bundle;
     const response = await fetch(plugin.bundleUrl);
-    if (!response.ok) throw new Error("Bündel nicht erreichbar: " + response.status);
+    if (!response.ok) throw new Error(t("plugins.bundleUnreachable", { status: response.status }));
 
     return response.text();
 }
@@ -117,7 +134,7 @@ function pluginCard(plugin) {
     const { manifest } = plugin;
     const perms = permissionList(manifest.permissions);
 
-    const card = el("article", { className: "card" }, [
+    return el("article", { className: "card" }, [
         el("div", { className: "card-top" }, [
             el("h3", {}, [manifest.name]),
             el("span", { className: "version" }, ["v" + manifest.version])
@@ -133,54 +150,72 @@ function pluginCard(plugin) {
                     button.disabled = true;
                     try {
                         const link = linkFor(await sharePayload(plugin));
-                        await copy(link, "Installationslink kopiert.");
+                        await copy(link, t("common.installLinkCopied"));
                     } catch (error) {
                         toast(error.message);
                     } finally {
                         button.disabled = false;
                     }
                 }
-            }, ["Link kopieren"]),
+            }, [t("plugins.copyLink")]),
             el("a", {
                 className: "button ghost",
                 href: "#p=" + toBase64Url(JSON.stringify(catalogPayload(plugin))),
-                onclick: () => setTimeout(showDetail, 0)
-            }, ["Details"])
+                onclick: () => setTimeout(() => updateDetail(true), 0)
+            }, [t("plugins.details")])
         ])
     ]);
-
-    return card;
 }
 
-async function loadCatalog() {
+function renderCatalog() {
     const status = $("catalog-status");
     const grid = $("plugin-grid");
 
+    if (!catalogLoaded) {
+        status.textContent = t("plugins.loading");
+        return;
+    }
+    if (catalogError) {
+        status.textContent = t("plugins.failed", { error: catalogError });
+        return;
+    }
+    if (!catalogPlugins.length) {
+        status.textContent = t("plugins.empty");
+        grid.replaceChildren();
+        return;
+    }
+
+    status.textContent = catalogPlugins.length === 1
+        ? t("plugins.count.one")
+        : t("plugins.count.other", { count: catalogPlugins.length });
+    grid.replaceChildren(...catalogPlugins.map(pluginCard));
+}
+
+async function loadCatalog() {
     try {
         const response = await fetch(CATALOG_URL);
         if (!response.ok) throw new Error("HTTP " + response.status);
         const catalog = await response.json();
-        const plugins = (Array.isArray(catalog.plugins) ? catalog.plugins : []).filter(plugin => plugin.visibility !== "private");
-
-        status.textContent = plugins.length
-            ? plugins.length + (plugins.length === 1 ? " Plugin im Katalog." : " Plugins im Katalog.")
-            : "Noch keine öffentlichen Plugins. Private Plugins teilst du direkt per Link.";
-        grid.replaceChildren(...plugins.map(pluginCard));
+        catalogPlugins = (Array.isArray(catalog.plugins) ? catalog.plugins : [])
+            .filter(plugin => plugin.visibility !== "private");
     } catch (error) {
-        status.textContent = "Katalog konnte nicht geladen werden: " + error.message;
+        catalogError = error.message;
+    } finally {
+        catalogLoaded = true;
+        renderCatalog();
     }
 }
 
-function showDetail() {
-    const payload = readPayload();
+function renderDetail() {
     const panel = $("detail");
     const body = $("detail-body");
-    if (!payload || !payload.manifest) {
+
+    if (!sharedPayload || !sharedPayload.manifest) {
         panel.classList.add("hidden");
         return;
     }
 
-    const { manifest } = payload;
+    const { manifest } = sharedPayload;
     const perms = permissionList(manifest.permissions);
 
     body.replaceChildren(
@@ -189,21 +224,30 @@ function showDetail() {
         el("p", { className: "authors" }, [(manifest.authors || []).join(", ")]),
         el("div", { className: "chips" }, perms.map(item => el("span", { className: "chip" }, [item]))),
         el("div", { className: "row" }, [
-            el("button", { className: "button", onclick: () => copy(location.href, "Installationslink kopiert.") }, ["Installationslink kopieren"]),
-            el("button", { className: "button ghost", onclick: () => downloadPayload(payload) }, ["JSON herunterladen"])
+            el("button", { className: "button", onclick: () => copy(location.href, t("common.installLinkCopied")) }, [t("detail.copyInstall")]),
+            el("button", { className: "button ghost", onclick: () => downloadPayload(sharedPayload) }, [t("detail.downloadJson")])
         ]),
         el("p", { className: "muted" }, [
-            payload.bundle ? "Das Bündel ist im Link enthalten." : "Das Bündel liegt unter " + (payload.bundleUrl || "einer externen URL") + "."
+            sharedPayload.bundle
+                ? t("detail.bundleInline")
+                : t("detail.bundleExternal", { url: sharedPayload.bundleUrl || "" })
         ]),
         el("p", { className: "muted" }, [
-            payload.bundleSha256
-                ? "SHA-256: " + payload.bundleSha256
-                : "Kein Hash enthalten. DevCord installiert den Link nur, wenn unsignierte Plugins erlaubt sind."
+            sharedPayload.bundleSha256
+                ? t("detail.hash", { hash: sharedPayload.bundleSha256 })
+                : t("detail.noHash")
         ])
     );
 
     panel.classList.remove("hidden");
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function updateDetail(scroll) {
+    sharedPayload = readPayload();
+    renderDetail();
+    if (scroll && sharedPayload) {
+        $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
 function downloadPayload(payload) {
@@ -223,7 +267,7 @@ async function generate() {
     try {
         manifest = JSON.parse($("manifest").value);
     } catch (error) {
-        status.textContent = "Manifest ist kein gültiges JSON: " + error.message;
+        status.textContent = t("create.invalidJson", { error: error.message });
         return;
     }
 
@@ -231,7 +275,7 @@ async function generate() {
     const bundleUrl = $("bundle-url").value.trim();
 
     if (!code && !bundleUrl) {
-        status.textContent = "Bitte eine Bündel-URL oder Code einfügen.";
+        status.textContent = t("create.missingBundle");
         return;
     }
 
@@ -245,27 +289,39 @@ async function generate() {
         result.classList.remove("hidden");
         $("download").disabled = false;
         $("download").onclick = () => downloadPayload(payload);
-        status.textContent = "Link erzeugt. Er enthält den Hash " + payload.bundleSha256.slice(0, 12) + "...";
+        status.textContent = t("create.done", { hash: payload.bundleSha256.slice(0, 12) });
     } catch (error) {
-        status.textContent = "Fehler: " + error.message;
+        status.textContent = t("create.failed", { error: error.message });
     }
+}
+
+function applyManifestSample() {
+    const field = $("manifest");
+    if (field.dataset.touched) return;
+
+    field.value = t("create.sampleManifest");
 }
 
 function init() {
     $("request-link").href = REQUEST_URL;
+    $("submit-link").href = REQUEST_URL;
     $("catalog-url").value = CATALOG_URL;
 
-    $("copy-catalog").addEventListener("click", () => copy($("catalog-url").value, "Katalog-URL kopiert."));
+    $("manifest").addEventListener("input", event => {
+        event.currentTarget.dataset.touched = "1";
+    });
+    $("copy-catalog").addEventListener("click", () => copy($("catalog-url").value, t("common.catalogCopied")));
     $("generate").addEventListener("click", generate);
-    $("copy-link").addEventListener("click", () => copy($("share-link").value, "Installationslink kopiert."));
-    window.addEventListener("hashchange", () => {
-        if (readPayload()) showDetail();
-        else $("detail").classList.add("hidden");
+    $("copy-link").addEventListener("click", () => copy($("share-link").value, t("common.installLinkCopied")));
+    window.addEventListener("hashchange", () => updateDetail(true));
+    window.addEventListener("devcord:lang", () => {
+        applyManifestSample();
+        renderCatalog();
+        renderDetail();
     });
 
-    loadCatalog().then(() => {
-        if (readPayload()) showDetail();
-    });
+    applyManifestSample();
+    loadCatalog().then(() => updateDetail(false));
 }
 
 init();
