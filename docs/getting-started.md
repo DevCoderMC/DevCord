@@ -9,25 +9,30 @@
 ## Install from source
 
 ```sh
-git clone https://github.com/DevCord/DevCord
+git clone https://github.com/DevCoderMC/DevCord
 cd DevCord
 pnpm install
 pnpm build
-pnpm inject
+pnpm injectLocal
 ```
 
-`pnpm inject` patches the installed Discord app. Start Discord afterwards and
-open the DevCord section in the settings.
+`pnpm injectLocal` patches the installed Discord app and keeps a backup of the
+original files. Start Discord afterwards and open the DevCord section in the
+settings. To remove the patch again, run `pnpm uninjectLocal`.
+
+`pnpm inject` is still available, but it downloads the external installer from
+GitHub and only works once that installer has releases.
 
 ## Browser
 
 ```sh
-pnpm build --dev
+pnpm buildWeb --dev
 ```
 
-Load the generated `dist` folder as an unpacked extension in your browser. The
-browser build has no filesystem access, so themes and user plugins are limited
-to what the extension can read.
+Load `dist/chromium-unpacked` as an unpacked extension in a Chromium based
+browser, or install `dist/DevCord.user.js` with a userscript manager. The browser
+build has no filesystem access, so themes and user plugins are limited to what
+the extension can read.
 
 ## Development build
 
@@ -42,12 +47,13 @@ without restarting Discord.
 
 ## Troubleshooting
 
-If Discord does not start after an injection, run the repair command.
+If Discord does not start after an injection, remove the patch and inject again.
 
 ```sh
-pnpm repair
+pnpm uninjectLocal
+pnpm build
+pnpm injectLocal
 ```
 
-The repair script tries three times to rebuild DevCord and re-inject it. If all
-attempts fail it removes the patch and starts Discord without DevCord. The same
-logic is available from the command line with `devcord --repair`.
+The local injector keeps the original files next to the Discord app, so
+`pnpm uninjectLocal` always restores a working installation.

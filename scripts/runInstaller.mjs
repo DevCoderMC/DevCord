@@ -25,7 +25,7 @@ import { Readable } from "stream";
 import { finished } from "stream/promises";
 import { fileURLToPath } from "url";
 
-const BASE_URL = "https://github.com/DevCord/Installer/releases/latest/download/";
+const BASE_URL = "https://github.com/DevCoderMC/Installer/releases/latest/download/";
 
 const BASE_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE_DIR = join(BASE_DIR, "dist", "Installer");
@@ -58,7 +58,7 @@ async function ensureBinary() {
 
     const res = await fetch(BASE_URL + filename, {
         headers: {
-            "User-Agent": "DevCord (https://github.com/DevCord/DevCord)",
+            "User-Agent": "DevCord (https://github.com/DevCoderMC/DevCord)",
             "If-None-Match": etag
         }
     });

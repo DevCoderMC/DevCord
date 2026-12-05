@@ -24,13 +24,11 @@ import { Flex } from "@components/Flex";
 import { Heart } from "@components/Heart";
 import { CopyIcon, LinkIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
-import DonateButton from "@components/settings/DonateButton";
 import { openContributorModal } from "@components/settings/tabs";
 import { Text } from "@components/Text";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { Logger } from "@utils/Logger";
-import { Margins } from "@utils/margins";
 import { shouldShowContributorBadge } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { ContextMenuApi, Menu, Modal, openModal, showToast, UserStore } from "@webpack/common";
@@ -276,10 +274,7 @@ export default definePlugin({
                 },
                 onClick() {
                     openModal(props => (
-                        <ErrorBoundary noop onError={() => {
-                            props.onClose();
-                            DevCordNative.native.openExternal("https://github.com/sponsors/Vendicated");
-                        }}>
+                        <ErrorBoundary noop onError={() => props.onClose()}>
                             <Modal
                                 {...props}
                                 title={
@@ -315,17 +310,9 @@ export default definePlugin({
                                     </Flex>
                                     <div style={{ padding: "1em" }}>
                                         <Paragraph>
-                                            This badge is a special perk for DevCord Donors
-                                        </Paragraph>
-                                        <Paragraph className={Margins.top16}>
-                                            Please consider supporting the development of DevCord by becoming a donor. It would mean a lot!!
+                                            This badge is a special perk for DevCord Donors.
                                         </Paragraph>
                                     </div>
-                                </div>
-                                <div>
-                                    <Flex justifyContent="center" style={{ width: "100%" }}>
-                                        <DonateButton variant="overlayPrimary" />
-                                    </Flex>
                                 </div>
                             </Modal>
                         </ErrorBoundary>

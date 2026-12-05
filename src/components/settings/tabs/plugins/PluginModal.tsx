@@ -183,7 +183,7 @@ export default function PluginModal({ plugin, onRestartNeeded, onClose, transiti
                             />
                             <WebsiteButton
                                 text="View more info"
-                                href={`https://github.com/DevCord/DevCord/tree/main/src/plugins/${plugin.name}`}
+                                href={`https://github.com/DevCoderMC/DevCord/tree/master/src/plugins/${plugin.name}`}
                             />
                             <GithubButton
                                 text="View source code"

@@ -3,19 +3,21 @@
     "version": "1.0.0",
     "private": "true",
     "description": "Modular Discord client mod with plugin store, profiles, permissions and automation",
-    "homepage": "https://github.com/DevCord/DevCord#readme",
+    "homepage": "https://github.com/DevCoderMC/DevCord#readme",
     "bugs": {
-        "url": "https://github.com/DevCord/DevCord/issues"
+        "url": "https://github.com/DevCoderMC/DevCord/issues"
     },
     "license": "GPL-3.0-or-later",
     "author": "DevCord Contributors",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/DevCord/DevCord.git"
+        "url": "git+https://github.com/DevCoderMC/DevCord.git"
     },
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
         "buildStandalone": "pnpm build --standalone",
+        "buildMini": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs --minimal",
+        "buildMiniStandalone": "pnpm buildMini --standalone",
         "buildWeb": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/buildWeb.mjs",
         "buildWebStandalone": "pnpm buildWeb --standalone",
         "buildReporter": "pnpm buildWebStandalone --reporter --skip-extension",
@@ -27,6 +29,9 @@
         "generateTypes": "tspc --emitDeclarationOnly --declaration --outDir packages/devcord-types --allowJs false",
         "inject": "node scripts/runInstaller.mjs -- --install",
         "uninject": "node scripts/runInstaller.mjs -- --uninstall",
+        "injectLocal": "node scripts/injectLocal.mjs --install",
+        "uninjectLocal": "node scripts/injectLocal.mjs --uninstall",
+        "start": "pnpm build --dev && node scripts/injectLocal.mjs --start",
         "lint": "oxlint",
         "fmt": "oxfmt \"**/*.{css,html,json,yml,yaml}\"",
         "fmt:check": "pnpm fmt --check",

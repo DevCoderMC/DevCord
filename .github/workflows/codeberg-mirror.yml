@@ -12,7 +12,7 @@ permissions:
 
 jobs:
     codeberg:
-        if: github.repository == 'DevCord/DevCord'
+        if: github.repository == 'DevCoderMC/DevCord'
         runs-on: ubuntu-latest
         steps:
             - name: Checkout repository

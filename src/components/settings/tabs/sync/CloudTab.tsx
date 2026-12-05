@@ -69,8 +69,8 @@ function CloudSetupSection() {
 
             <Paragraph size="md" className={Margins.bottom20}>
                 DevCord comes with a cloud integration that adds goodies like settings sync across devices.
-                It <Link href="https://github.com/DevCord/DevCord/blob/main/docs/PRIVACY.md">respects your privacy</Link>, and
-                the <Link href="https://github.com/DevCord/Backend">source code</Link> is AGPL 3.0 licensed so you
+                It <Link href="https://github.com/DevCoderMC/DevCord/blob/master/docs/PRIVACY.md">respects your privacy</Link>, and
+                the <Link href="https://github.com/Vencord/Backend">source code</Link> is AGPL 3.0 licensed so you
                 can host it yourself.
             </Paragraph>
             <FormSwitch

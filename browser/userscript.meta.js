@@ -2,10 +2,10 @@
 // @name            DevCord
 // @description     A Discord client mod - Web version
 // @version         %version%
-// @author          DevCord Contributors (https://github.com/DevCord/DevCord)
-// @namespace       https://github.com/DevCord/DevCord
-// @supportURL      https://github.com/DevCord/DevCord
-// @icon            https://raw.githubusercontent.com/DevCord/DevCord/refs/heads/main/browser/icon.png
+// @author          DevCord Contributors (https://github.com/DevCoderMC/DevCord)
+// @namespace       https://github.com/DevCoderMC/DevCord
+// @supportURL      https://github.com/DevCoderMC/DevCord
+// @icon            https://raw.githubusercontent.com/DevCoderMC/DevCord/refs/heads/master/browser/icon.png
 // @license         GPL-3.0
 // @match           *://*.discord.com/*
 // @grant           GM_xmlhttpRequest

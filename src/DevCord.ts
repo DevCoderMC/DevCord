@@ -52,6 +52,26 @@ if (IS_REPORTER) {
     require("./debug/runReporter");
 }
 
+// Discord keeps writing its own name into the document title, which is what the
+// OS shows in the window list. Rewrite it on the way in.
+function renameWindow() {
+    const descriptor = Object.getOwnPropertyDescriptor(Document.prototype, "title");
+    if (!descriptor?.get || !descriptor.set) return;
+
+    const originalGet = descriptor.get;
+    const originalSet = descriptor.set;
+
+    Object.defineProperty(document, "title", {
+        configurable: true,
+        get: () => originalGet.call(document),
+        set: value => originalSet.call(document, String(value).replace(/\bDiscord\b/g, "DevCord"))
+    });
+
+    document.title = document.title;
+}
+
+renameWindow();
+
 async function syncSettings() {
     // pre-check for local shared settings
     if (

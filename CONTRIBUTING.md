@@ -2,7 +2,7 @@
 
 DevCord is a community project and welcomes any kind of contribution from anyone!
 
-We have development documentation for new contributors, which can be found at <https://github.com/DevCord/DevCord/tree/main/docs>.
+We have development documentation for new contributors, which can be found at <https://github.com/DevCoderMC/DevCord/tree/master/docs>.
 
 ## AI Policy
 
@@ -60,12 +60,12 @@ Or if you notice any bugs or typos, feel free to fix them!
 
 ## Contribute to our Documentation
 
-The source code of our documentation is available at <https://github.com/DevCord/Docs>
+The source code of our documentation is available at <https://github.com/DevCoderMC/DevCord/tree/master/docs>
 
 If you see anything outdated, incorrect or lacking, please fix it!
 If you think a new page should be added, feel free to suggest it via an issue and we can discuss.
 
 ## Help out users in our Discord community
 
-We have an open support channel in our [Discord community](https://github.com/DevCord/DevCord/discussions).
+We have an open support channel in our [Discord community](https://github.com/DevCoderMC/DevCord/discussions).
 Helping out users there is always appreciated! The more, the merrier.

@@ -47,6 +47,8 @@ export const IS_ANTI_CRASH_TEST = process.argv.includes("--anti-crash-test");
 export const IS_STANDALONE = process.argv.includes("--standalone");
 
 export const IS_UPDATER_DISABLED = process.argv.includes("--disable-updater");
+// Minimal build: every plugin is bundled, but only required (core) plugins start enabled
+export const IS_MINIMAL = process.argv.includes("--minimal");
 export const gitHash = process.env.DEVCORD_HASH || execSync("git rev-parse --short HEAD", { encoding: "utf-8" }).trim();
 
 export const banner = {

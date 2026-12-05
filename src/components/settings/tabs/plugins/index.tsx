@@ -26,6 +26,7 @@ import { Card } from "@components/Card";
 import { Divider } from "@components/Divider";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
+import { SearchIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { ChangeList } from "@utils/ChangeList";
@@ -33,12 +34,11 @@ import { classNameFactory } from "@utils/css";
 import { isTruthy } from "@utils/guards";
 import { Logger } from "@utils/Logger";
 import { Margins } from "@utils/margins";
-import { classes } from "@utils/misc";
 import { PluginTarget } from "@utils/pluginTargets";
 import { promptToRestart } from "@utils/promptToRestart";
 import { useAwaiter, useCleanupEffect } from "@utils/react";
 import { PluginTag, PluginTags } from "@utils/types";
-import { lodash, React, SearchableSelect, Select, TextInput, Tooltip, useMemo, useRef, useState } from "@webpack/common";
+import { lodash, React, TextInput, Tooltip, useMemo, useRef, useState } from "@webpack/common";
 import { JSX } from "react";
 
 import Plugins, { ExcludedPlugins, PluginMeta } from "~plugins";
@@ -156,10 +156,24 @@ function PluginSettings() {
 
     const hasUserPlugins = useMemo(() => !IS_STANDALONE && Object.values(PluginMeta).some(m => m.userPlugin), []);
 
+    const statusFilters = [
+        { status: SearchStatus.ALL, label: "All" },
+        { status: SearchStatus.FAVORITES, label: "Favorites" },
+        { status: SearchStatus.ENABLED, label: "Enabled" },
+        { status: SearchStatus.DISABLED, label: "Disabled" },
+        { status: SearchStatus.NEW, label: "New" },
+        hasUserPlugins && { status: SearchStatus.USER_PLUGINS, label: "User plugins" },
+        { status: SearchStatus.API_PLUGINS, label: "API" },
+    ].filter(isTruthy);
+
     const [searchValue, setSearchValue] = useState({ value: "", tags: [] as PluginTag[], status: SearchStatus.ALL });
 
     const search = searchValue.value.toLowerCase();
     const onSearch = (query: string) => setSearchValue(prev => ({ ...prev, value: query }));
+    const toggleTag = (tag: PluginTag) => setSearchValue(prev => ({
+        ...prev,
+        tags: prev.tags.includes(tag) ? prev.tags.filter(t => t !== tag) : [...prev.tags, tag]
+    }));
 
     const pluginFilter = (plugin: typeof Plugins[keyof typeof Plugins]) => {
         const { status, tags } = searchValue;
@@ -258,56 +272,78 @@ function PluginSettings() {
         }
     }
 
+    const enabledCount = sortedPlugins.filter(p => isPluginEnabled(p.name)).length;
+    const totalCount = sortedPlugins.length;
+
     return (
         <SettingsTab>
             <ReloadRequiredCard required={changes.hasChanges} />
 
+            <div className={cl("hero")}>
+                <div className={cl("hero-copy")}>
+                    <span className={cl("hero-kicker")}>DevCord Store</span>
+                    <Heading tag="h2" className={cl("hero-title")}>Discover plugins</Heading>
+                    <Paragraph className={cl("hero-subtitle")}>
+                        Extend Discord with plugins built by the community.
+                    </Paragraph>
+                </div>
+                <div className={cl("hero-stats")}>
+                    <div className={cl("stat")}>
+                        <span className={cl("stat-value")}>{enabledCount}</span>
+                        <span className={cl("stat-label")}>Enabled</span>
+                    </div>
+                    <div className={cl("stat")}>
+                        <span className={cl("stat-value")}>{totalCount}</span>
+                        <span className={cl("stat-label")}>Available</span>
+                    </div>
+                </div>
+            </div>
+
             <UIElementsButton />
 
-            <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Filters
-            </Heading>
-
             <ErrorBoundary noop>
-                <TextInput
-                    inputClassName={cl("filter-control")}
-                    placeholder="Search for a plugin..."
-                    value={searchValue.value}
-                    onChange={onSearch}
-                    autoFocus
-                />
-            </ErrorBoundary>
-
-            <ErrorBoundary noop>
-                <div className={classes(Margins.bottom20, Margins.top8, cl("filter-controls"))}>
-                    <Select
-                        options={[
-                            { label: "Show All", value: SearchStatus.ALL, default: true },
-                            { label: "Show Favorites", value: SearchStatus.FAVORITES },
-                            { label: "Show Enabled", value: SearchStatus.ENABLED },
-                            { label: "Show Disabled", value: SearchStatus.DISABLED },
-                            { label: "Show New", value: SearchStatus.NEW },
-                            hasUserPlugins && { label: "Show UserPlugins", value: SearchStatus.USER_PLUGINS },
-                            { label: "Show API Plugins", value: SearchStatus.API_PLUGINS },
-                        ].filter(isTruthy)}
-                        serialize={String}
-                        select={status => setSearchValue(prev => ({ ...prev, status }))}
-                        isSelected={v => v === searchValue.status}
-                        closeOnSelect={true}
-                        placeholder="Filter by Type"
-                    />
-                    <SearchableSelect
-                        options={PluginTags.map(tag => ({ label: tag, value: tag }))}
-                        value={searchValue.tags}
-                        onChange={tags => setSearchValue(prev => ({ ...prev, tags }))}
-                        closeOnSelect={false}
-                        placeholder="Filter by Tags"
-                        multi
+                <div className={cl("search")}>
+                    <SearchIcon className={cl("search-icon")} />
+                    <TextInput
+                        inputClassName={cl("search-input")}
+                        placeholder="Search plugins..."
+                        value={searchValue.value}
+                        onChange={onSearch}
+                        autoFocus
                     />
                 </div>
             </ErrorBoundary>
 
-            <Heading tag="h4" className={Margins.top20}>Plugins</Heading>
+            <div className={cl("chips")}>
+                {statusFilters.map(({ status, label }) => (
+                    <button
+                        key={status}
+                        className={cl("chip", { "chip-active": searchValue.status === status })}
+                        onClick={() => setSearchValue(prev => ({ ...prev, status }))}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+
+            <div className={cl("chips", "chips-tags")}>
+                {PluginTags.map(tag => (
+                    <button
+                        key={tag}
+                        className={cl("chip", "chip-tag", { "chip-active": searchValue.tags.includes(tag) })}
+                        onClick={() => toggleTag(tag)}
+                    >
+                        {tag}
+                    </button>
+                ))}
+            </div>
+
+            <div className={cl("section-header")}>
+                <Heading tag="h4">
+                    {searchValue.status === SearchStatus.ALL && !searchValue.tags.length && !search ? "All plugins" : "Results"}
+                </Heading>
+                <span className={cl("result-count")}>{plugins.length} plugins</span>
+            </div>
 
             {plugins.length || requiredPlugins.length
                 ? (
@@ -321,12 +357,12 @@ function PluginSettings() {
                 : <ExcludedPluginsList search={search} />
             }
 
-
             <Divider className={Margins.top20} />
 
-            <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Required Plugins
-            </Heading>
+            <div className={cl("section-header")}>
+                <Heading tag="h4">Required plugins</Heading>
+                <span className={cl("result-count")}>{requiredPlugins.length} plugins</span>
+            </div>
 
             <div className={cl("grid")}>
                 {requiredPlugins.length

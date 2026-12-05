@@ -27,7 +27,7 @@ permissions:
 
 jobs:
     TestStablePlugins:
-        if: github.repository == 'DevCord/DevCord' && (inputs.discord_branch == 'both' || inputs.discord_branch == 'stable')
+        if: github.repository == 'DevCoderMC/DevCord' && (inputs.discord_branch == 'both' || inputs.discord_branch == 'stable')
         runs-on: ubuntu-latest
 
         steps:
@@ -67,7 +67,7 @@ jobs:
                   WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
 
     TestCanaryPlugins:
-        if: github.repository == 'DevCord/DevCord' && (inputs.discord_branch == 'both' || inputs.discord_branch == 'canary')
+        if: github.repository == 'DevCoderMC/DevCord' && (inputs.discord_branch == 'both' || inputs.discord_branch == 'canary')
         runs-on: ubuntu-latest
 
         steps:

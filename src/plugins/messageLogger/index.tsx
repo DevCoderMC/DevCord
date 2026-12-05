@@ -467,7 +467,7 @@ export default definePlugin({
      * >chatbox
      * discord would grab and try to react to the deleted message
      *
-     * https://github.com/DevCord/DevCord/issues/4063
+     * https://github.com/DevCoderMC/DevCord/issues/4063
      */
     getReactionTarget(channelId: string) {
         const msgs = MessageStore.getMessages(channelId)._array;

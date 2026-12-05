@@ -109,6 +109,13 @@ if (!IS_VANILLA) {
 
             super(options);
 
+            // Discord rewrites the window title whenever the page title changes.
+            // The window list should show DevCord, so intercept that update.
+            this.on("page-title-updated", (event, title) => {
+                event.preventDefault();
+                this.setTitle(title.replace(/\bDiscord\b/g, "DevCord"));
+            });
+
             if (disableMinSize) {
                 // Disable the Electron call entirely so that Discord can't dynamically change the size
                 this.setMinimumSize = (_width: number, _height: number) => { };

@@ -55,7 +55,7 @@ jobs:
                   echo "release_tag=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
 
             - name: Upload DevBuild as release
-              if: github.repository == 'DevCord/DevCord'
+              if: github.repository == 'DevCoderMC/DevCord'
               run: |
                   gh release upload devbuild --clobber dist/*
                   gh release edit devbuild --title "DevBuild $RELEASE_TAG"
@@ -64,7 +64,7 @@ jobs:
                   RELEASE_TAG: ${{ env.release_tag }}
 
             - name: Upload DevBuild to builds repo
-              if: github.repository == 'DevCord/DevCord'
+              if: github.repository == 'DevCoderMC/DevCord'
               run: |
                   git config --global user.name "$USERNAME"
                   git config --global user.email actions@github.com
@@ -89,8 +89,8 @@ jobs:
                   GH_REPO: DevCord/builds
                   USERNAME: GitHub-Actions
 
-            - name: Redeploy github.com/DevCord/DevCord if plugin data changed
-              if: github.repository == 'DevCord/DevCord' && env.plugins_changed == 'true'
+            - name: Redeploy github.com/DevCoderMC/DevCord if plugin data changed
+              if: github.repository == 'DevCoderMC/DevCord' && env.plugins_changed == 'true'
               run: curl --fail --silent --show-error -X POST "$CLOUDFLARE_DEPLOY_HOOK"
               env:
                   CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}

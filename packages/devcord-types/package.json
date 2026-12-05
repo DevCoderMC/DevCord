@@ -8,7 +8,7 @@
     "author": "DevCord Contributors",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/DevCord/DevCord.git",
+        "url": "git+https://github.com/DevCoderMC/DevCord.git",
         "directory": "packages/devcord-types"
     },
     "types": "index.d.ts",

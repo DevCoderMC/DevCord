@@ -99,7 +99,7 @@ async function generateDebugInfoMessage() {
 
     const info = {
         DevCord:
-            `v${VERSION} • [${gitHash}](<https://github.com/DevCord/DevCord/commit/${gitHash}>)` +
+            `v${VERSION} • [${gitHash}](<https://github.com/DevCoderMC/DevCord/commit/${gitHash}>)` +
             `${SettingsPlugin.additionalInfo} - ${Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(BUILD_TIMESTAMP)}`,
         Client: `${RELEASE_CHANNEL} ~ ${client}`,
         Platform: navigator.platform
@@ -167,8 +167,8 @@ function DevBuildConfirmModal(props: RenderModalProps) {
                 <Paragraph>You are using a custom build of DevCord, which we do not provide support for!</Paragraph>
 
                 <Paragraph className={Margins.top8}>
-                    We only provide support for <Link href="https://github.com/DevCord/DevCord/blob/main/docs/INSTALL.md">official builds</Link>.
-                    Either <Link href="https://github.com/DevCord/DevCord/blob/main/docs/INSTALL.md">switch to an official build</Link> or figure your issue out yourself.
+                    We only provide support for <Link href="https://github.com/DevCoderMC/DevCord/blob/master/docs/INSTALL.md">official builds</Link>.
+                    Either <Link href="https://github.com/DevCoderMC/DevCord/blob/master/docs/INSTALL.md">switch to an official build</Link> or figure your issue out yourself.
                 </Paragraph>
 
                 <Paragraph size="md" weight="bold" className={Margins.top8}>You will be banned from receiving support if you ignore this rule.</Paragraph>
@@ -188,7 +188,7 @@ function showUnsupportedBuildModal() {
             <div>
                 <Paragraph>You are using an externally updated DevCord version, which we do not provide support for!</Paragraph>
                 <Paragraph className={Margins.top8}>
-                    Please either switch to an <Link href="https://github.com/DevCord/DevCord/blob/main/docs/INSTALL.md">officially supported version of DevCord</Link>, or
+                    Please either switch to an <Link href="https://github.com/DevCoderMC/DevCord/blob/master/docs/INSTALL.md">officially supported version of DevCord</Link>, or
                     contact your package maintainer for support instead.
                 </Paragraph>
             </div>

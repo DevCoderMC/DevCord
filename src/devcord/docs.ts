@@ -54,5 +54,5 @@ export function searchDocs(query: string): DocPage[] {
 }
 
 export function docUrl(id: string): string {
-    return `https://github.com/DevCord/DevCord/blob/main/docs/${id}.md`;
+    return `https://github.com/DevCoderMC/DevCord/blob/master/docs/${id}.md`;
 }

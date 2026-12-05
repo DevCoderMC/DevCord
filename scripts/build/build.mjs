@@ -22,11 +22,12 @@
 import { readdir } from "fs/promises";
 import { join, resolve } from "path";
 
-import { BUILD_TIMESTAMP, buildOrWatchAll, commonOpts, commonRendererPlugins, exists, getMonacoEditorCdnUrl,globPlugins, IS_ANTI_CRASH_TEST, IS_DEV, IS_REPORTER, IS_STANDALONE, IS_UPDATER_DISABLED, resolvePluginName, stringifyValues, VERSION, watch } from "./common.mjs";
+import { BUILD_TIMESTAMP, buildOrWatchAll, commonOpts, commonRendererPlugins, exists, getMonacoEditorCdnUrl,globPlugins, IS_ANTI_CRASH_TEST, IS_DEV, IS_MINIMAL, IS_REPORTER, IS_STANDALONE, IS_UPDATER_DISABLED, resolvePluginName, stringifyValues, VERSION, watch } from "./common.mjs";
 
 const defines = stringifyValues({
     IS_STANDALONE,
     IS_DEV,
+    IS_MINIMAL,
     IS_REPORTER,
     IS_ANTI_CRASH_TEST,
     IS_UPDATER_DISABLED,

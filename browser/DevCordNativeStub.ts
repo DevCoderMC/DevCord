@@ -73,7 +73,7 @@ window.DevCordNative = {
     },
 
     updater: {
-        getRepo: async () => ({ ok: true, value: "https://github.com/DevCord/DevCord" }),
+        getRepo: async () => ({ ok: true, value: "https://github.com/DevCoderMC/DevCord" }),
         getUpdates: async () => ({ ok: true, value: [] }),
         fetchUpdate: async () => ({ ok: true, value: false }),
         applyUpdate: async () => ({ ok: true, value: true }),
