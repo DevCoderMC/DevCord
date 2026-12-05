@@ -192,6 +192,11 @@ function showDetail() {
         ]),
         el("p", { className: "muted" }, [
             payload.bundle ? "Das Bündel ist im Link enthalten." : "Das Bündel liegt unter " + (payload.bundleUrl || "einer externen URL") + "."
+        ]),
+        el("p", { className: "muted" }, [
+            payload.bundleSha256
+                ? "SHA-256: " + payload.bundleSha256
+                : "Kein Hash enthalten. DevCord installiert den Link nur, wenn unsignierte Plugins erlaubt sind."
         ])
     );
 
