@@ -25,7 +25,7 @@
                 "categories": ["chat"]
             },
             "verified": true,
-            "bundleUrl": "https://devcord-share.vercel.app/plugins/greeting-text.js",
+            "bundleUrl": "https://devcodermc.github.io/DevCord/plugins/greeting-text.js",
             "bundleSha256": "af9d40d0870d674cbd669d5b800ca4f626753ea4c812668b0a250cd61d3db839"
         },
         {
@@ -50,7 +50,7 @@
                 "categories": ["chat"]
             },
             "verified": true,
-            "bundleUrl": "https://devcord-share.vercel.app/plugins/clashhost-sig.js",
+            "bundleUrl": "https://devcodermc.github.io/DevCord/plugins/clashhost-sig.js",
             "bundleSha256": "01a2377fa1f32f7ba316f822bd242a0a1326cf7dfe89ffc4a5dd43fdfd13caeb"
         }
     ]

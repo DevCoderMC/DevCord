@@ -39,7 +39,7 @@ An installed external plugin can be shared from the **Installed** tab. The link
 looks like this:
 
 ```
-https://devcord-share.vercel.app/#p=<base64url>
+https://devcodermc.github.io/DevCord/#p=<base64url>
 ```
 
 The fragment holds the manifest, the bundle and its SHA-256 hash. Paste the link
@@ -54,7 +54,7 @@ links in the browser.
 ## Community catalog
 
 `share-site/catalog.json` is a ready-to-use catalog. Either deploy the folder and
-set `https://devcord-share.vercel.app/catalog.json` as the catalog URL, or host it
+set `https://devcodermc.github.io/DevCord/catalog.json` as the catalog URL, or host it
 somewhere else. After changing a bundle, update its hash in the catalog or the
 store will refuse the installation.
 

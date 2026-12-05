@@ -29,7 +29,7 @@ Visit https://github.com/DevCoderMC/DevCord/blob/master/docs/INSTALL.md
 Core plugins live in `src/plugins`. Personal compiled plugins can stay in
 `src/userplugins`, which git ignores. For plugins you want to share, build a
 runtime bundle, add it to `share-site/plugins` and use the share page
-`https://devcord-share.vercel.app` to create an install link. The link contains
+`https://devcodermc.github.io/DevCord` to create an install link. The link contains
 the bundle and its hash, and DevCord installs it via **Store > Install from link**.
 See [share-site/README.md](share-site/README.md) for the workflow and
 [docs/plugin-store.md](docs/plugin-store.md) for the catalog format.

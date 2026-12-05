@@ -11,7 +11,7 @@ import { fetchText, sha256Hex } from "./security";
 import { DevCordPluginManifest, InstalledPlugin } from "./types";
 
 export const SHARE_SCHEMA = "devcord.plugin";
-export const DEFAULT_SHARE_BASE = "https://devcord-share.vercel.app";
+export const DEFAULT_SHARE_BASE = "https://devcodermc.github.io/DevCord";
 
 export interface SharedPluginLink {
     schema: typeof SHARE_SCHEMA;
