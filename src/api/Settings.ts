@@ -146,7 +146,7 @@ const DefaultSettings: Settings = {
             clearPluginDataOnUninstall: true
         },
         store: {
-            catalogUrl: "",
+            catalogUrl: "https://devcodermc.github.io/DevCord/catalog.json",
             shareBaseUrl: "https://devcodermc.github.io/DevCord",
             allowUnsigned: false,
             allowPrerelease: false

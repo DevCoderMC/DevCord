@@ -12,6 +12,7 @@ import { DevCordPluginManifest, InstalledPlugin } from "./types";
 
 export const SHARE_SCHEMA = "devcord.plugin";
 export const DEFAULT_SHARE_BASE = "https://devcodermc.github.io/DevCord";
+export const DEFAULT_CATALOG_URL = `${DEFAULT_SHARE_BASE}/catalog.json`;
 
 export interface SharedPluginLink {
     schema: typeof SHARE_SCHEMA;
