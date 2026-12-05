@@ -1,0 +1,82 @@
+name: Plugin submission
+description: Ein eigenes DevCord-Plugin für den Community-Katalog vorschlagen
+title: "[Plugin] "
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Danke für den Vorschlag. Bitte fülle alles aus, damit sich das Plugin prüfen und in den
+              Katalog aufnehmen lässt. Alternativ kannst du direkt einen Pull Request mit Bündel und
+              Eintrag in `share-site/catalog.json` öffnen.
+
+    - type: input
+      id: name
+      attributes:
+          label: Name
+          placeholder: Mein Plugin
+      validations:
+          required: true
+
+    - type: input
+      id: plugin-id
+      attributes:
+          label: Plugin-ID
+          description: Kleinbuchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich, 2 bis 64 Zeichen.
+          placeholder: my-plugin
+      validations:
+          required: true
+
+    - type: input
+      id: repository
+      attributes:
+          label: Quellcode
+          description: Link zum Repository oder zur Datei mit dem Bündel.
+          placeholder: https://github.com/...
+      validations:
+          required: true
+
+    - type: textarea
+      id: description
+      attributes:
+          label: Beschreibung
+          description: Was macht das Plugin, und welche Discord-Bereiche berührt es?
+      validations:
+          required: true
+
+    - type: textarea
+      id: manifest
+      attributes:
+          label: Manifest
+          description: Vollständiges JSON nach dem DevCord-Plugin-Format.
+          render: json
+      validations:
+          required: true
+
+    - type: textarea
+      id: permissions
+      attributes:
+          label: Berechtigungen
+          description: Welche Einträge unter discord, data, network, settings, storage und ui braucht das Plugin, und warum?
+      validations:
+          required: true
+
+    - type: textarea
+      id: bundle
+      attributes:
+          label: Bündel
+          description: Code einfügen oder einen Link zu einer unveränderlichen Version anhängen.
+          render: javascript
+      validations:
+          required: true
+
+    - type: checkboxes
+      id: confirmations
+      attributes:
+          label: Bestätigung
+          options:
+              - label: Der Code steht unter einer freien Lizenz, die eine Aufnahme erlaubt.
+                required: true
+              - label: Das Plugin sendet keine Daten an Hosts, die nicht im Manifest stehen.
+                required: true
+              - label: Ich verstehe, dass eine Aufnahme keine Sicherheitsgarantie ist.
+                required: true

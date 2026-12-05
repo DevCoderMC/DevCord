@@ -1,0 +1,294 @@
+:root {
+    color-scheme: dark;
+    --bg: #111318;
+    --panel: #1a1d24;
+    --panel-2: #21252e;
+    --text: #e7e9ee;
+    --muted: #9aa3b2;
+    --brand: #5865f2;
+    --brand-2: #7c86ff;
+    --line: #2c313c;
+    --ok: #3ba55d;
+    --warn: #d7a13b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(1100px 500px at 15% -10%, #232a4a 0%, var(--bg) 55%);
+    color: var(--text);
+    font:
+        16px/1.55 "Segoe UI",
+        system-ui,
+        -apple-system,
+        sans-serif;
+}
+
+a {
+    color: var(--brand-2);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.wrap {
+    width: min(1080px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.top {
+    border-bottom: 1px solid var(--line);
+    background: #111318cc;
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+}
+
+.brand span {
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 70px 0 40px;
+    max-width: 720px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin: 0 0 16px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--brand);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #6a76ff;
+    text-decoration: none;
+}
+
+.button.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.button.ghost:hover {
+    border-color: var(--brand);
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 20px 0 56px;
+}
+
+.card,
+.panel {
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.version,
+.authors {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.authors {
+    margin: 0;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+.chip {
+    background: #2b3140;
+    border: 1px solid var(--line);
+    color: #c7ccd8;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.row .button {
+    min-height: 36px;
+}
+
+section.panel {
+    margin: 32px 0;
+}
+
+label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c7ccd8;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #0e1015;
+    color: var(--text);
+    padding: 10px 12px;
+    font:
+        14px/1.5 ui-monospace,
+        "Cascadia Code",
+        Consolas,
+        monospace;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+}
+
+.row input {
+    flex: 1 1 320px;
+}
+
+#plugins {
+    margin-top: 40px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--ok);
+    color: #07130b;
+    font-weight: 600;
+    box-shadow: 0 10px 30px #0008;
+    z-index: 20;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 0 40px;
+    font-size: 13px;
+}
+
+@media (max-width: 640px) {
+    .top .wrap {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding-top: 42px;
+    }
+}

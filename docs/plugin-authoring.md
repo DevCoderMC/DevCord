@@ -55,6 +55,21 @@ export default definePlugin({
 Runtime plugins are loaded from a bundle and run in a sandboxed frame. They use
 the DevCord SDK and only get the calls the host exposes. See [SDK](sdk).
 
+The bundle only registers behaviour. The manifest lives next to it, so a shared
+link always contains both. `share-site/plugins` contains the first community
+plugins and is a good reference for the API. To install one, use **Store >
+Install from link** or point the catalog URL at `share-site/catalog.json`.
+
+## Sharing a plugin
+
+Open **Store > Installed** and click **Share** on an external plugin. DevCord
+copies a link with the manifest, the bundle and the hash. Send it to anyone who
+should be able to install the plugin.
+
+For a public listing, add the bundle and its hash to `share-site/catalog.json`
+and open a pull request. The issue form **Plugin submission** does the same with
+a checklist.
+
 ## Rules for a good plugin
 
 - Do one thing and do it well.

@@ -147,6 +147,7 @@ const DefaultSettings: Settings = {
         },
         store: {
             catalogUrl: "",
+            shareBaseUrl: "https://devcord-share.vercel.app",
             allowUnsigned: false,
             allowPrerelease: false
         },

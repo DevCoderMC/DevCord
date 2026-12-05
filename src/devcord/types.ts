@@ -214,6 +214,7 @@ export interface DevCordSettings {
     };
     store: {
         catalogUrl: string;
+        shareBaseUrl: string;
         allowUnsigned: boolean;
         allowPrerelease: boolean;
     };

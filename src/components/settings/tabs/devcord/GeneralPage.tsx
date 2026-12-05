@@ -27,6 +27,7 @@ function defaultDevCordSettings(): DevCordSettings {
         },
         store: {
             catalogUrl: "",
+            shareBaseUrl: "https://devcord-share.vercel.app",
             allowUnsigned: false,
             allowPrerelease: false
         },
@@ -121,6 +122,13 @@ export function GeneralPage() {
                         value={settings.store.catalogUrl}
                         onChange={v => settings.store.catalogUrl = v}
                         placeholder="https://example.com/devcord-store.json"
+                    />
+                </Field>
+                <Field label={t("store.shareBaseUrl")} hint={t("store.shareBaseUrlHint")}>
+                    <TextInput
+                        value={settings.store.shareBaseUrl}
+                        onChange={v => settings.store.shareBaseUrl = v}
+                        placeholder="https://devcord-share.vercel.app"
                     />
                 </Field>
                 <FormSwitch title={t("store.unsigned")} description={t("store.unsignedHint")} value={settings.store.allowUnsigned} onChange={v => settings.store.allowUnsigned = v} />

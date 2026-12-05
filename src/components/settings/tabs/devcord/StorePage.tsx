@@ -20,6 +20,7 @@ import {
     uninstallExternal
 } from "@devcord/registry";
 import { downloadText, fetchText, sha256Hex } from "@devcord/security";
+import { ParsedSharedPlugin, parseShareInput, resolveSharedBundle, shareLinkForRecord } from "@devcord/share";
 import {
     loadInstalled,
     loadPermissions,
@@ -30,19 +31,29 @@ import {
     saveReviews
 } from "@devcord/storage";
 import { Catalog, CatalogPlugin, InstalledPlugin } from "@devcord/types";
+import { copyToClipboard } from "@utils/clipboard";
 import { promptToRestart } from "@utils/promptToRestart";
 import { React, showToast, TextInput, useEffect, useMemo, UserStore, useState } from "@webpack/common";
 
 import { openPermissionDialog, permissionLabel } from "./modals";
 import { Badge, Empty, Page, Section, Spinner, Tabs } from "./shared";
 
-type StoreTab = "browse" | "collections" | "installed" | "updates";
+type StoreTab = "browse" | "collections" | "installed" | "updates" | "link";
 
 interface Review {
     rating: number;
     text: string;
     at: number;
     author: string;
+}
+
+function hostOf(url?: string): string {
+    if (!url) return "";
+    try {
+        return new URL(url).hostname;
+    } catch {
+        return url;
+    }
 }
 
 export function StorePage() {
@@ -59,6 +70,10 @@ export function StorePage() {
     const [loading, setLoading] = useState(true);
     const [reviewText, setReviewText] = useState("");
     const [reviewRating, setReviewRating] = useState(5);
+    const [linkInput, setLinkInput] = useState("");
+    const [linkPreview, setLinkPreview] = useState<ParsedSharedPlugin | null>(null);
+    const [linkIssues, setLinkIssues] = useState<string[]>([]);
+    const [linkBusy, setLinkBusy] = useState(false);
 
     async function reload() {
         const [installedList, grantList, reviewList] = await Promise.all([
@@ -170,6 +185,59 @@ export function StorePage() {
         await installEntry(update.entry);
     }
 
+    function updateLink(value: string) {
+        setLinkInput(value);
+
+        if (!value.trim()) {
+            setLinkPreview(null);
+            setLinkIssues([]);
+            return;
+        }
+
+        const result = parseShareInput(value);
+        setLinkPreview(result.plugin ?? null);
+        setLinkIssues(result.issues);
+    }
+
+    async function installFromLink() {
+        const result = parseShareInput(linkInput);
+        if (!result.plugin) {
+            setLinkIssues(result.issues);
+            return;
+        }
+
+        const { manifest } = result.plugin;
+        setLinkBusy(true);
+
+        try {
+            const { code, hash } = await resolveSharedBundle(result.plugin);
+
+            openPermissionDialog(manifest, async () => {
+                try {
+                    await installExternal(manifest, code, hash, result.plugin!.bundleUrl ?? "shared link");
+                    const nextGrants = grantPermissions(await loadPermissions(), manifest);
+                    await savePermissions(nextGrants);
+                    await reload();
+                    setLinkInput("");
+                    setLinkPreview(null);
+                    setTab("installed");
+                    showToast({ text: t("store.installSuccess", { name: manifest.name }), variant: "success" });
+                } catch (error) {
+                    showToast({ text: t("store.installFailed", { error: (error as Error).message }), variant: "critical" });
+                }
+            });
+        } catch (error) {
+            setLinkIssues([(error as Error).message]);
+        } finally {
+            setLinkBusy(false);
+        }
+    }
+
+    async function shareRecord(record: InstalledPlugin) {
+        await copyToClipboard(await shareLinkForRecord(record));
+        showToast({ text: t("store.shareLinkCopied"), variant: "success" });
+    }
+
     async function removePlugin(id: string) {
         await uninstallExternal(id);
         await reload();
@@ -276,7 +344,8 @@ export function StorePage() {
                     { id: "browse", label: t("nav.store") },
                     { id: "collections", label: t("store.collections") },
                     { id: "installed", label: t("common.installed"), badge: installed.length },
-                    { id: "updates", label: t("common.update"), badge: updates.length || undefined }
+                    { id: "updates", label: t("common.update"), badge: updates.length || undefined },
+                    { id: "link", label: t("store.installFromLink") }
                 ]}
             />
 
@@ -405,6 +474,7 @@ export function StorePage() {
                                         <Button size="small" variant="secondary" onClick={() => rollbackPlugin(record.manifest.id).then(reload)} disabled={record.history.length < 2}>
                                             {t("common.reset")}
                                         </Button>
+                                        <Button size="small" variant="secondary" onClick={() => shareRecord(record)}>{t("store.share")}</Button>
                                         <Button size="small" variant="dangerSecondary" onClick={() => removePlugin(record.manifest.id)}>{t("common.remove")}</Button>
                                     </div>
                                 </Section>
@@ -422,6 +492,52 @@ export function StorePage() {
                         </Section>
                     ))
                     : <Empty>{t("common.noResults")}</Empty>
+            )}
+
+            {tab === "link" && (
+                <>
+                    <Section title={t("store.installFromLink")} description={t("store.installFromLinkHint")}>
+                        <div className="dc-inline">
+                            <TextInput
+                                className="dc-grow"
+                                placeholder={t("store.pluginLink")}
+                                value={linkInput}
+                                onChange={updateLink}
+                            />
+                            <Button disabled={!linkPreview || linkBusy} onClick={installFromLink}>
+                                {linkBusy ? t("common.loading") : t("common.install")}
+                            </Button>
+                        </div>
+                        {linkIssues.length > 0 && (
+                            <p className="dc-muted">{t("store.invalidLink", { error: linkIssues[0] })}</p>
+                        )}
+                    </Section>
+
+                    {linkPreview && (
+                        <Section
+                            title={`${linkPreview.manifest.name} · ${linkPreview.manifest.version}`}
+                            description={linkPreview.manifest.description}
+                        >
+                            <div className="dc-inline">
+                                <Badge>{linkPreview.manifest.authors.join(", ")}</Badge>
+                                <Badge tone={linkPreview.bundleSha256 ? "success" : "warning"}>
+                                    {linkPreview.bundleSha256 ? t("store.verified") : t("store.unsigned")}
+                                </Badge>
+                            </div>
+                            <div className="dc-chips">
+                                {permissionKeys(linkPreview.manifest.permissions).map(key => (
+                                    <span className="dc-chip" key={key}>{permissionLabel(key)}</span>
+                                ))}
+                            </div>
+                            <p className="dc-muted">
+                                {linkPreview.bundle
+                                    ? t("store.linkInline")
+                                    : t("store.linkRemote", { host: hostOf(linkPreview.bundleUrl) })}
+                            </p>
+                            <p className="dc-muted">{t("store.linkTrust")}</p>
+                        </Section>
+                    )}
+                </>
             )}
         </Page>
     );

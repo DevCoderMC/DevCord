@@ -4,8 +4,11 @@ contact_links:
       url: https://discord.gg/D9uwnFnqmd
       about: For plugin requests, support questions, and general help - join our Discord server
     - name: 🔌 Plugin Requests
-      url: https://discord.gg/D9uwnFnqmd
-      about: Want a new plugin? Request it in our Discord community, not here
+      url: https://github.com/DevCoderMC/DevCord/issues/new?template=plugin-submission.yml
+      about: Submit your own plugin for the community catalog
     - name: ❓ Support & Questions
       url: https://discord.gg/D9uwnFnqmd
       about: Need help? Ask in our Discord server for faster responses
+    - name: Plugin-Links und Katalog
+      url: https://github.com/DevCoderMC/DevCord/tree/master/share-site
+      about: Anleitung zum Erzeugen und Teilen von Plugin-Links.

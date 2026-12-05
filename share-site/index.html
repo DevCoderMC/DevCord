@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>DevCord Plugin Links</title>
+        <meta
+            name="description"
+            content="Teile DevCord-Plugins per Link. Der Link enthält das Bündel und seinen Hash."
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="top">
+            <div class="wrap">
+                <div class="brand">DevCord<span>Plugin Links</span></div>
+                <nav>
+                    <a href="#plugins">Plugins</a>
+                    <a href="#create">Link erzeugen</a>
+                    <a id="request-link" href="#" rel="noreferrer">Plugin vorschlagen</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <section class="hero">
+                <h1>Plugins teilen, ohne Store-Zwang</h1>
+                <p>
+                    Ein Link enthält Manifest, Bündel und SHA-256-Hash. Beim Installieren prüft
+                    DevCord den Hash, bevor irgendetwas ausgeführt wird. Du kannst die Daten auch
+                    als Katalog hosten.
+                </p>
+                <div class="hero-actions">
+                    <a class="button" href="#plugins">Plugins ansehen</a>
+                    <a class="button ghost" href="#create">Eigenen Link bauen</a>
+                </div>
+            </section>
+
+            <section id="detail" class="panel hidden">
+                <h2>Geteiltes Plugin</h2>
+                <div id="detail-body"></div>
+            </section>
+
+            <section id="plugins">
+                <h2>Community-Plugins</h2>
+                <p class="muted" id="catalog-status">Katalog wird geladen...</p>
+                <div id="plugin-grid" class="grid"></div>
+            </section>
+
+            <section id="create" class="panel">
+                <h2>Link erzeugen</h2>
+                <p class="muted">
+                    Manifest einfügen und entweder eine Bündel-URL oder den JavaScript-Code. Alles
+                    bleibt im Browser, es gibt keinen Server und keine Speicherung.
+                </p>
+
+                <label for="manifest">Manifest (JSON)</label>
+                <textarea id="manifest" spellcheck="false" rows="14">
+{
+    "id": "my-plugin",
+    "name": "My Plugin",
+    "version": "1.0.0",
+    "apiVersion": 1,
+    "description": "Beschreibe kurz, was das Plugin macht.",
+    "authors": ["Dein Name"],
+    "license": "GPL-3.0-or-later",
+    "permissions": {
+        "discord": [],
+        "data": [],
+        "network": [],
+        "settings": "none",
+        "storage": false,
+        "ui": true
+    },
+    "dependencies": {},
+    "conflicts": [],
+    "categories": ["other"]
+}</textarea>
+
+                <label for="bundle-url">Bündel-URL (optional)</label>
+                <input id="bundle-url" type="url" placeholder="https://example.com/plugin.js" />
+
+                <label for="bundle-code">Bündel-Code (optional, hat Vorrang)</label>
+                <textarea
+                    id="bundle-code"
+                    spellcheck="false"
+                    rows="7"
+                    placeholder="window.devcord.register({ start(api) { ... } });"
+                ></textarea>
+
+                <div class="row">
+                    <button id="generate" class="button">Link erzeugen</button>
+                    <button id="download" class="button ghost" disabled>JSON herunterladen</button>
+                </div>
+
+                <p id="create-status" class="muted"></p>
+                <div id="result" class="hidden">
+                    <label for="share-link">Fertiger Link</label>
+                    <div class="row">
+                        <input id="share-link" readonly />
+                        <button id="copy-link" class="button">Kopieren</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Katalog für den Store</h2>
+                <p class="muted">
+                    Trage diese URL in den Einstellungen unter "Katalog-URL" ein, dann erscheinen
+                    die Plugins im Store:
+                </p>
+                <div class="row">
+                    <input id="catalog-url" readonly />
+                    <button id="copy-catalog" class="button ghost">Kopieren</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="wrap muted">
+            <p>DevCord ist ein Discord-Client-Mod. Nutzung auf eigenes Risiko.</p>
+        </footer>
+
+        <div id="toast" class="toast hidden" role="status"></div>
+        <script src="app.js"></script>
+    </body>
+</html>

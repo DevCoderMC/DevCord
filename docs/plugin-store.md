@@ -33,6 +33,40 @@ on the **General** page only if you trust the source.
 Installed bundles keep a short version history, so a broken update can be rolled
 back from the plugin detail view.
 
+## Share links
+
+An installed external plugin can be shared from the **Installed** tab. The link
+looks like this:
+
+```
+https://devcord-share.vercel.app/#p=<base64url>
+```
+
+The fragment holds the manifest, the bundle and its SHA-256 hash. Paste the link
+into **Store > Install from link** to install it. DevCord verifies the hash before
+it stores anything. Links without a hash only work when unsigned plugins are
+enabled.
+
+The base URL is configured on the **General** page. The `share-site` folder in
+this repository is a static page that lists the community catalog and can build
+links in the browser.
+
+## Community catalog
+
+`share-site/catalog.json` is a ready-to-use catalog. Either deploy the folder and
+set `https://devcord-share.vercel.app/catalog.json` as the catalog URL, or host it
+somewhere else. After changing a bundle, update its hash in the catalog or the
+store will refuse the installation.
+
+Community plugins are runtime plugins. Compiled plugins still live in
+`src/plugins` for core plugins and in `src/userplugins` for personal builds. The
+user plugin folder is ignored by git, so nothing personal ends up in the
+repository.
+
+To submit a plugin, open an issue with the **Plugin submission** form or send a
+pull request with the bundle and the catalog entry. Details are in
+`share-site/README.md`.
+
 ## Collections
 
 A collection enables a curated set of plugins for a common setup. DevCord ships

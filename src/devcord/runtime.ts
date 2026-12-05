@@ -4,8 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { addContextMenuPatch, findGroupChildrenByChildId, NavContextMenuPatchCallback, removeContextMenuPatch } from "@api/ContextMenu";
 import { Settings } from "@api/Settings";
 import { Logger } from "@utils/Logger";
+import { Menu, React } from "@webpack/common";
 
 import { t } from "./i18n";
 import { hasGrant, isHostAllowed } from "./permissions";
@@ -67,6 +69,21 @@ const BOOTSTRAP = `
                 document.body.appendChild(container);
             }
             container.replaceChildren(element);
+        },
+        menu: {
+            addTextareaItem: function (item) {
+                on("menu:" + item.id, function () {
+                    try { item.onSelect(); } catch (error) { console.error(error); }
+                });
+                return call("menu.addTextareaItem", [{ id: item.id, label: item.label }]);
+            }
+        },
+        chat: {
+            insertText: function (text) { return call("chat.insertText", [text]); }
+        },
+        guilds: {
+            getSelectedId: function () { return call("guilds.getSelectedId", []); },
+            getEmoji: function (guildId, name) { return call("guilds.getEmoji", [guildId, name]); }
         }
     };
 
@@ -148,6 +165,47 @@ function reply(target: Window, id: number, result?: unknown, error?: string) {
     target.postMessage({ source: "devcord-host", type: "reply", id, result, error }, "*");
 }
 
+interface RegisteredMenuItem {
+    pluginId: string;
+    itemId: string;
+    patch: NavContextMenuPatchCallback;
+}
+
+const menuItems = new Map<string, RegisteredMenuItem[]>();
+
+function sendEvent(handle: RuntimeHandle, event: string, payload?: unknown) {
+    handle.iframe.contentWindow?.postMessage({ source: "devcord-host", type: "event", event, payload }, "*");
+}
+
+function registerTextareaItem(handle: RuntimeHandle, itemId: string, label: string) {
+    const items = menuItems.get(handle.pluginId) ?? [];
+    if (items.some(item => item.itemId === itemId)) return;
+
+    const patch: NavContextMenuPatchCallback = children => {
+        const item = React.createElement(Menu.MenuItem, {
+            id: `devcord-runtime-${handle.pluginId}-${itemId}`,
+            label,
+            action: () => sendEvent(handle, `menu:${itemId}`)
+        });
+
+        const group = findGroupChildrenByChildId("paste", children);
+        if (group) group.push(item);
+        else children.push(React.createElement(Menu.MenuSeparator), item);
+    };
+
+    addContextMenuPatch("textarea-context", patch);
+    items.push({ pluginId: handle.pluginId, itemId, patch });
+    menuItems.set(handle.pluginId, items);
+}
+
+function unregisterMenuItems(pluginId: string) {
+    const items = menuItems.get(pluginId);
+    if (!items) return;
+
+    for (const item of items) removeContextMenuPatch("textarea-context", item.patch);
+    menuItems.delete(pluginId);
+}
+
 async function handleCall(handle: RuntimeHandle, record: InstalledPlugin, method: string, args: unknown[]): Promise<unknown> {
     const { permissions } = record.manifest;
 
@@ -203,6 +261,39 @@ async function handleCall(handle: RuntimeHandle, record: InstalledPlugin, method
                 ok: response.ok,
                 body: await response.text()
             };
+        }
+        case "menu.addTextareaItem": {
+            if (!permissions.ui) throw new Error("Permission denied: ui");
+            const item = args[0] as { id?: unknown; label?: unknown; } | undefined;
+            const itemId = String(item?.id ?? "");
+            const label = String(item?.label ?? "");
+            if (!itemId || !label) throw new Error("Invalid menu item");
+            registerTextareaItem(handle, itemId, label);
+            return true;
+        }
+        case "chat.insertText": {
+            if (!permissions.ui) throw new Error("Permission denied: ui");
+            const text = String(args[0] ?? "");
+            if (!text) return false;
+            const { insertTextIntoChatInputBox } = await import("@utils/discord");
+            insertTextIntoChatInputBox(text);
+            return true;
+        }
+        case "guilds.getSelectedId": {
+            if (!permissions.discord.includes("guilds")) throw new Error("Permission denied: guilds");
+            const { SelectedGuildStore } = await import("@webpack/common");
+            return SelectedGuildStore.getGuildId() ?? null;
+        }
+        case "guilds.getEmoji": {
+            if (!permissions.discord.includes("guilds")) throw new Error("Permission denied: guilds");
+            const guildId = String(args[0] ?? "");
+            const name = String(args[1] ?? "").toLowerCase();
+            if (!guildId || !name) return null;
+
+            const { EmojiStore } = await import("@webpack/common");
+            const emoji = (EmojiStore.getGuildEmoji(guildId) ?? []).find(e => e.name?.toLowerCase() === name);
+            if (!emoji) return null;
+            return `<${emoji.animated ? "a" : ""}:${emoji.name}:${emoji.id}>`;
         }
         case "log": {
             logger.info(`[plugin:${record.manifest.id}]`, ...args);
@@ -308,6 +399,7 @@ export function stopRuntimePlugin(id: string): void {
     }
 
     (handle as any).detach?.();
+    unregisterMenuItems(id);
     handle.iframe.remove();
     URL.revokeObjectURL(handle.url);
     for (const timer of handle.timers) clearInterval(timer);
