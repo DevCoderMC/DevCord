@@ -22,7 +22,7 @@
 // development and for people who just want to try DevCord.
 
 import { execFileSync, spawn } from "child_process";
-import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync } from "fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "fs";
 import { homedir } from "os";
 import { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
@@ -190,17 +190,22 @@ function prepareInstall(resources) {
     return entry;
 }
 
-function install(resources, entry) {
+function createAsar(entry) {
     const pkg = JSON.stringify({ name: "discord", main: "index.js" }, null, "\t") + "\n";
     const asar = buildAsar(new Map([
         ["index.js", Buffer.from(`require(${JSON.stringify(entry)})`)],
         ["package.json", Buffer.from(pkg)]
     ]));
 
+    validateAsar(asar);
+    return asar;
+}
+
+function install(resources, entry) {
+    const asar = createAsar(entry);
+
     const current = join(resources, "app.asar");
     const original = join(resources, "_app.asar");
-
-    validateAsar(asar);
 
     // Keep Discord's own archive around, but only the first time
     if (existsSync(current) && !existsSync(original)) renameSync(current, original);
@@ -315,7 +320,15 @@ const entry = getFlag("--entry") ?? prepareInstall(resources);
 // Check before touching app.asar, so a failed check leaves Discord usable
 verifyAccess(resources, entry);
 
-if (needsRoot) {
+// The entry point rarely changes, so a normal build only replaces the files
+// next to the settings. Skip the privileged write in that case.
+const currentAsar = join(resources, "app.asar");
+const upToDate = existsSync(currentAsar) && readFileSync(currentAsar).equals(createAsar(entry));
+
+if (upToDate) {
+    console.log(`DevCord is already injected from ${entry}`);
+    console.log("Updated the build next to the settings, app.asar stays unchanged.");
+} else if (needsRoot) {
     console.log("Administrator rights are required, asking for your password...");
     execFileSync("sudo", [process.execPath, SCRIPT, "--write-asar", "--path", resources, "--entry", entry], { stdio: "inherit" });
 } else {
