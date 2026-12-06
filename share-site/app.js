@@ -113,6 +113,23 @@ async function bundleFor(plugin) {
     return response.text();
 }
 
+const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{1,63}$/;
+const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+function manifestIssues(manifest) {
+    const issues = [];
+
+    if (typeof manifest.id !== "string" || !ID_PATTERN.test(manifest.id)) issues.push("id");
+    if (typeof manifest.name !== "string" || manifest.name.trim().length < 2) issues.push("name");
+    if (typeof manifest.version !== "string" || !VERSION_PATTERN.test(manifest.version)) issues.push("version");
+    if (manifest.apiVersion !== 1) issues.push("apiVersion");
+    if (typeof manifest.description !== "string" || manifest.description.trim().length < 10) issues.push("description");
+    if (!Array.isArray(manifest.authors) || !manifest.authors.length || manifest.authors.some(author => typeof author !== "string")) issues.push("authors");
+    if (manifest.permissions == null || typeof manifest.permissions !== "object") issues.push("permissions");
+
+    return issues;
+}
+
 function parseGithubRepo(input) {
     const trimmed = input.trim().replace(/\.git$/, "").replace(/\/$/, "");
     const match = trimmed.match(/^(?:https?:\/\/github\.com\/|github:)([^/\s]+)\/([^/\s#]+?)(?:\/(?:tree|blob)\/([^/\s]+)(?:\/(.*))?)?$/i);
@@ -221,8 +238,10 @@ async function importFromGithub(input) {
 
     const required = ["id", "name", "version", "apiVersion", "description", "authors", "permissions"];
     const missing = required.filter(key => cleanManifest[key] == null);
-    if (missing.length) throw new Error(t("import.invalidManifest", { error: missing.join(", ") }));
-    if (cleanManifest.apiVersion !== 1) throw new Error(t("import.invalidManifest", { error: "apiVersion" }));
+    const issues = manifestIssues(cleanManifest);
+    if (missing.length || issues.length) {
+        throw new Error(t("import.invalidManifest", { error: [...new Set([...missing, ...issues])].join(", ") }));
+    }
     if (!String(bundle).includes("devcord.register")) {
         throw new Error(t("import.invalidBundle"));
     }
