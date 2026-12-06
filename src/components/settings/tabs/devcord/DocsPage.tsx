@@ -23,30 +23,41 @@ export function DocsPage() {
     return (
         <Page title={t("docs.title")} subtitle={t("docs.subtitle")}>
             <div className="dc-docs">
-                <aside className="dc-doc-nav">
+                <aside className="dc-docs-list">
                     <TextInput
-                        placeholder={t("common.search")}
+                        placeholder={t("docs.search")}
                         value={query}
                         onChange={setQuery}
                     />
-                    <div className="dc-doc-list">
-                        {results.length
-                            ? results.map(entry => (
-                                <button
-                                    key={entry.id}
-                                    className={classes("dc-doc-link", entry.id === page.id && "dc-doc-link-active")}
-                                    onClick={() => setSelected(entry.id)}
-                                >
-                                    <span>{entry.title}</span>
-                                    <small>{entry.description}</small>
-                                </button>
-                            ))
-                            : <Empty>{t("common.noResults")}</Empty>}
-                    </div>
+                    {results.length
+                        ? results.map(entry => (
+                            <button
+                                key={entry.id}
+                                className={classes("dc-docs-link", entry.id === page.id && "dc-docs-link-active")}
+                                onClick={() => setSelected(entry.id)}
+                            >
+                                <span>{entry.title}</span>
+                                <small>{entry.description}</small>
+                            </button>
+                        ))
+                        : <Empty>{t("docs.noResults")}</Empty>}
                 </aside>
 
-                <article className="dc-doc-content">
-                    <div className="dc-doc-actions">
+                <article
+                    className="dc-docs-body"
+                    onClick={event => {
+                        const anchor = (event.target as HTMLElement).closest("a");
+                        const href = anchor?.getAttribute("href");
+                        if (!href || /^https?:\/\//.test(href)) return;
+
+                        const id = href.replace(/^#/, "").split("#")[0];
+                        if (!getDoc(id)) return;
+
+                        event.preventDefault();
+                        setSelected(id);
+                    }}
+                >
+                    <div className="dc-page-actions">
                         <Button
                             size="small"
                             variant="secondary"

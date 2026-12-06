@@ -91,6 +91,24 @@ sha256sum plugins/*.js
 Den neuen Wert in `catalog.json` eintragen. Sonst verweigert der Store die Installation.
 Beim Wechsel des Hosts auch alle `bundleUrl`-Einträge anpassen.
 
+## Plugin über GitHub-Repo teilen
+
+Auf der Seite gibt es unter "Link erzeugen" ein Feld "Aus GitHub-Repo laden".
+Dort kann ein Repo-Link eingefügt werden (zum Beispiel `https://github.com/Name/MeinPlugin`).
+
+Die Seite lädt dann öffentlich über raw.githubusercontent.com:
+
+- `manifest.json` (oder `devcord.plugin.json` / `plugin.json`)
+- `bundle.js` (oder `plugin.js` / `index.js`)
+
+Danach wird geprüft, ob das Manifest vollständig ist und ob das Bundle
+`devcord.register(...)` enthält. Wenn alles passt, erzeugt die Seite automatisch
+einen Installationslink mit Hash. Zusätzlich gibt es einen DevCord-Button
+(`devcord://install?...`) und einen Bundle-Download.
+
+Hinweis: Der DevCord-Button funktioniert nur auf Geräten, auf denen DevCord
+installiert ist und das `devcord://`-Protokoll registriert hat.
+
 ## Neues Plugin einreichen
 
 1. Öffentliches Bündel unter `share-site/plugins/<id>.js` ablegen. Es muss `window.devcord.register({ start(api) { ... } })` aufrufen.

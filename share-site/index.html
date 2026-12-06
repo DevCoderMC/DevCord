@@ -20,6 +20,12 @@
                 <nav class="top-nav">
                     <a href="#plugins" data-i18n="nav.plugins">Plugins</a>
                     <a href="#create" data-i18n="nav.create">Link erzeugen</a>
+                    <a
+                        href="https://github.com/DevCoderMC/DevCord/tree/master/docs"
+                        rel="noreferrer"
+                        data-i18n="nav.docs"
+                        >Docs</a
+                    >
                     <a href="legal.html" data-i18n="nav.legal">Rechtliches</a>
                     <a id="request-link" href="#" rel="noreferrer" data-i18n="nav.request"
                         >Plugin vorschlagen</a
@@ -47,6 +53,9 @@
                     <a class="button ghost" href="#create" data-i18n="hero.buildLink"
                         >Eigenen Link bauen</a
                     >
+                    <a class="button ghost" href="#create" data-i18n="hero.importGithub"
+                        >Plugin aus GitHub</a
+                    >
                 </div>
             </section>
 
@@ -73,6 +82,27 @@
                     Manifest einfügen und entweder eine Bündel-URL oder den JavaScript-Code. Alles
                     bleibt im Browser, es gibt keinen Server und keine Speicherung.
                 </p>
+
+                <div class="import-box">
+                    <label for="github-url" data-i18n="import.label"
+                        >Aus GitHub-Repo laden (optional)</label
+                    >
+                    <p class="muted small" data-i18n="import.hint">
+                        Repo-Link einfügen. Die Seite sucht nach manifest.json und bundle.js, prüft
+                        das Plugin und erzeugt den Link.
+                    </p>
+                    <div class="row">
+                        <input
+                            id="github-url"
+                            type="url"
+                            placeholder="https://github.com/Name/MeinPlugin"
+                        />
+                        <button id="import-github" class="button ghost" data-i18n="import.button">
+                            Repo prüfen
+                        </button>
+                    </div>
+                    <p id="import-status" class="muted"></p>
+                </div>
 
                 <label for="manifest" data-i18n="create.manifestLabel">Manifest (JSON)</label>
                 <textarea id="manifest" spellcheck="false" rows="14"></textarea>
@@ -115,6 +145,27 @@
                             Kopieren
                         </button>
                     </div>
+                    <div class="row install-actions">
+                        <a
+                            id="open-devcord"
+                            class="button"
+                            href="#"
+                            data-i18n="import.openInDevcord"
+                            >In DevCord installieren</a
+                        >
+                        <a
+                            id="download-bundle"
+                            class="button ghost"
+                            href="#"
+                            download
+                            data-i18n="import.downloadBundle"
+                            >Bundle herunterladen</a
+                        >
+                    </div>
+                    <p class="muted small" data-i18n="import.openHint">
+                        Der DevCord-Button funktioniert, wenn DevCord auf diesem Gerät installiert
+                        ist. Sonst nutze den Link oben über "Per Link installieren".
+                    </p>
                 </div>
             </section>
 

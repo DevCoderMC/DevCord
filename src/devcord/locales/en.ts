@@ -15,6 +15,7 @@ export const en = {
     "nav.docs": "Docs",
     "nav.general": "General",
     "nav.ai": "AI",
+    "nav.system": "System",
     "nav.collections": "Collections",
 
     "common.save": "Save",

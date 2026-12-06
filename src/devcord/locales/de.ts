@@ -17,6 +17,7 @@ export const de: Translations = {
     "nav.docs": "Dokumentation",
     "nav.general": "Allgemein",
     "nav.ai": "KI",
+    "nav.system": "System",
     "nav.collections": "Sammlungen",
 
     "common.save": "Speichern",

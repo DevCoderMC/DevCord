@@ -367,6 +367,22 @@ textarea:focus {
     word-break: break-word;
 }
 
+.import-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0 18px;
+    background: #11151d;
+}
+
+.import-box label {
+    margin-top: 0;
+}
+
+.install-actions {
+    margin-top: 14px;
+}
+
 @media (max-width: 640px) {
     .top .wrap {
         flex-direction: column;

@@ -18,7 +18,7 @@
 
 import "./ipcMain";
 
-import { app, net, protocol } from "electron";
+import { app, BrowserWindow, net, protocol } from "electron";
 import { join } from "path";
 import { pathToFileURL } from "url";
 
@@ -28,7 +28,30 @@ import { IS_VANILLA, THEMES_DIR } from "./utils/constants";
 import { ensureSafePath } from "./utils/ensureSafePath";
 import { installExt } from "./utils/extensions";
 
+function sendInstallLink(url: string) {
+    for (const win of BrowserWindow.getAllWindows()) {
+        try {
+            win.webContents.executeJavaScript(
+                `window.postMessage({type:"DEVCORD_INSTALL_LINK",url:${JSON.stringify(url)}},"*")`
+            );
+        } catch { }
+    }
+}
+
 if (IS_VESKTOP || !IS_VANILLA) {
+    app.setAsDefaultProtocolClient?.("devcord");
+
+    app.on("open-url", (event, url) => {
+        if (!url.startsWith("devcord://install")) return;
+        event.preventDefault();
+        sendInstallLink(url);
+    });
+
+    const installArg = process.argv.find(arg => arg.startsWith("devcord://install"));
+    if (installArg) {
+        app.whenReady().then(() => setTimeout(() => sendInstallLink(installArg), 1500));
+    }
+
     app.whenReady().then(() => {
         protocol.handle("devcord", ({ url: unsafeUrl }) => {
             let url = decodeURI(unsafeUrl).slice("devcord://".length).replace(/\?v=\d+$/, "");

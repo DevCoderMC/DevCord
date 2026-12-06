@@ -8,6 +8,7 @@ import automation from "file://../../docs/automation.md";
 import developing from "file://../../docs/developing.md";
 import faq from "file://../../docs/faq.md";
 import gettingStarted from "file://../../docs/getting-started.md";
+import handbuch from "file://../../docs/handbuch.md";
 import index from "file://../../docs/index.md";
 import permissions from "file://../../docs/permissions.md";
 import pluginAuthoring from "file://../../docs/plugin-authoring.md";
@@ -26,6 +27,7 @@ export interface DocPage {
 
 export const DocPages: DocPage[] = [
     { id: "index", title: "DevCord", description: "Overview and first steps", body: index },
+    { id: "handbuch", title: "Handbuch", description: "Komplette Anleitung zu DevCord, Plugins und Veröffentlichung", body: handbuch },
     { id: "getting-started", title: "Getting started", description: "Install and build", body: gettingStarted },
     { id: "plugin-store", title: "Plugin store", description: "Catalog, install and collections", body: pluginStore },
     { id: "profiles", title: "Profiles", description: "Save and switch configurations", body: profiles },

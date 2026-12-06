@@ -27,6 +27,7 @@ automation, documentation and privacy.
 
 ## Related pages
 
+- [Handbuch](handbuch)
 - [Getting started](getting-started)
 - [Plugin store](plugin-store)
 - [Permissions](permissions)
